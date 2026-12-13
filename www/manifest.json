@@ -1,0 +1,134 @@
+{
+ "id": "/",
+ "name": "The Bible Companion",
+ "short_name": "Bible Companion",
+ "description": "A quiet, free place for when life feels heavy. Verse of the day, daily devotional, journeys, sleep verses, guided prayer and the Bible.",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#f4f2ea",
+ "theme_color": "#dbe9de",
+ "categories": [
+  "lifestyle",
+  "books",
+  "education"
+ ],
+ "icons": [
+  {
+   "src": "/icons/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ],
+ "lang": "en",
+ "dir": "ltr",
+ "prefer_related_applications": false,
+ "shortcuts": [
+  {
+   "name": "Peace in Chaos",
+   "short_name": "Peace",
+   "url": "/?tab=peace",
+   "icons": [
+    {
+     "src": "/icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Sleep verses",
+   "short_name": "Sleep",
+   "url": "/?tab=sleep",
+   "icons": [
+    {
+     "src": "/icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Guided prayers",
+   "short_name": "Pray",
+   "url": "/?tab=pray",
+   "icons": [
+    {
+     "src": "/icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Read the Bible",
+   "short_name": "Bible",
+   "url": "/?tab=bible",
+   "icons": [
+    {
+     "src": "/icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Get help now",
+   "short_name": "Help",
+   "url": "/?tab=more",
+   "icons": [
+    {
+     "src": "/icons/icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "src": "/screenshots/home.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Verse of the day and daily devotional"
+  },
+  {
+   "src": "/screenshots/sleep.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Bedtime verses read aloud"
+  },
+  {
+   "src": "/screenshots/pray.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Guided prayers"
+  },
+  {
+   "src": "/screenshots/bible.png",
+   "sizes": "780x1688",
+   "type": "image/png",
+   "form_factor": "narrow",
+   "label": "Read the Bible"
+  },
+  {
+   "src": "/screenshots/wide.png",
+   "sizes": "1280x800",
+   "type": "image/png",
+   "form_factor": "wide",
+   "label": "The Bible Companion"
+  }
+ ]
+}

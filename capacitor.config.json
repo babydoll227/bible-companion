@@ -1,0 +1,11 @@
+{
+  "appId": "com.gwynnllc.biblecompanion",
+  "appName": "The Bible Companion",
+  "webDir": "www",
+  "backgroundColor": "#f4f2ea",
+  "ios": { "contentInset": "never", "backgroundColor": "#f4f2ea" },
+  "android": { "backgroundColor": "#f4f2ea" },
+  "plugins": {
+    "LocalNotifications": { "iconColor": "#3d5a46" }
+  }
+}
