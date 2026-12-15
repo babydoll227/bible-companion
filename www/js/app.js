@@ -36,7 +36,20 @@ function haptic() { try { var c = cap(); if (c && c.Plugins.Haptics) c.Plugins.H
 
 var now = new Date(), HR = now.getHours();
 var DN = Math.floor((Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) - Date.UTC(now.getFullYear(), 0, 0)) / 864e5);
-var TODAY = DEV[DN % DEV.length];
+/* Daily devotional: DEV365 (www/js/devotionals.js) indexed by day of year on a non-leap calendar.
+   In leap years Feb 29 reuses Feb 28 and later days shift back one, so Dec 25 is always index 358. */
+function doy365(d) {
+  var y = d.getFullYear(), n = Math.round((Date.UTC(y, d.getMonth(), d.getDate()) - Date.UTC(y, 0, 1)) / 864e5);
+  var leap = (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+  if (leap && n >= 59) n = n === 59 ? 58 : n - 1;
+  return n;
+}
+function devFor(d) {
+  if (typeof DEV365 !== "undefined" && DEV365 && DEV365.length === 365) return DEV365[doy365(d)];
+  var dn = Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(d.getFullYear(), 0, 0)) / 864e5);
+  return DEV[dn % DEV.length];
+}
+var TODAY = devFor(now);
 var VOTD = ALL[(DN * 5) % ALL.length];
 
 var I = {
@@ -59,7 +72,16 @@ var I = {
   shield: '<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/>',
   mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6 8.5 7 8.5-7"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
-  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>'
+  check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  note: '<path d="M9 18.5V6l11-2.5v12.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/>',
+  spk: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  mute: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4Z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>',
+  wave: '<path d="M3 12h1.5M6.5 8.5v7M10 5v14M13.5 8v8M17 10v4M20.5 12H21"/>',
+  moon: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
+  half: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17A8.5 8.5 0 0 0 12 3.5Z" fill="currentColor"/>',
+  dl: '<path d="M12 4v11"/><path d="m7.5 10.5 4.5 4.5 4.5-4.5"/><path d="M5 19.5h14"/>',
+  x: '<path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/>',
+  sparkle: '<path d="M12 3.5 13.8 10 20.5 12l-6.7 2L12 20.5 10.2 14 3.5 12l6.7-2Z"/>'
 };
 function ic(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[n] + '</svg>'; }
 function bg(img) { return 'style="background-image:url(\'' + img + '\')"'; }
@@ -70,14 +92,15 @@ function acts(r, t, light) {
   return '<div class="row' + (light ? " mt" : "") + '">' +
     '<button class="' + cls + '" data-save="' + esc(r) + '" data-text="' + esc(t) + '">' + ic("heart") + 'Save</button>' +
     '<button class="' + cls2 + '" data-share="' + esc(r) + '" data-text="' + esc(t) + '">' + ic("share") + 'Share</button>' +
-    '<button class="' + cls2 + '" data-say="' + esc(t + " " + r) + '" aria-pressed="false">' + ic("listen") + '<span>Listen</span></button></div>';
+    '<button class="' + cls2 + '" data-say="' + esc(t + " " + r) + '" data-title="' + esc(r) + '" aria-pressed="false">' + ic("listen") + '<span>Listen</span></button></div>';
 }
 function vcard(v, ver) {
   return '<div class="card"><p class="vref">' + esc(v[0]) + ' (' + (ver || "KJV") + ')</p><p class="verse">\u201C' + esc(v[1]) + '\u201D</p>' + acts(v[0], v[1]) + '</div>';
 }
 function greetWord() { return HR < 5 ? "evening" : HR < 12 ? "morning" : HR < 18 ? "afternoon" : "evening"; }
 function dateLine() { return now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }); }
-function topbar() {
+function topbar() { return ""; }
+function topbarOld() {
   return '<div class="top"><div class="brand"><img src="icons/icon-192.png" alt="" width="34" height="34"><span>The Bible Companion</span></div>' +
     '<button class="iconbtn" data-t="more" data-focus="help" aria-label="Get help now">' + ic("phone") + '</button></div>';
 }
@@ -87,9 +110,9 @@ function jprog(k) { var p = ld("prog", {}); return (p[k] || []).filter(function 
 function rHome() {
   var h = topbar() +
     '<p class="eyebrow">' + esc(dateLine()) + '</p><h1>Good <em>' + greetWord() + '</em></h1><p class="lead">You are not alone today. Take a quiet moment here.</p>' +
-    '<div class="photo hero" style="margin-top:22px;background-image:url(\'img/hero-sunrise.webp\')"><div class="in">' +
+    '<div class="photo hero twi shine" style="margin-top:20px"><span class="ph" style="background-image:url(\'img/hero-sunrise.webp\')" aria-hidden="true"></span><div class="in">' +
     '<span class="tag">' + ic("sun").replace('aria-hidden="true"', 'aria-hidden="true" width="14" height="14"') + 'Verse of the day</span>' +
-    '<blockquote>\u201C' + esc(VOTD[1]) + '\u201D</blockquote><div class="ref">' + esc(VOTD[0]) + ' \u00B7 KJV</div>' + acts(VOTD[0], VOTD[1], true) + '</div></div>' +
+    '<blockquote>\u201C' + esc(VOTD[1]) + '\u201D</blockquote><div class="ref">' + esc(VOTD[0]) + ' \u00B7 KJV</div><span class="grow"></span>' + acts(VOTD[0], VOTD[1], true) + '</div></div>' +
 
     '<div class="sec"><h2>Today\u2019s <em>devotional</em></h2></div>' +
     '<article class="card devo"><div class="pic" ' + bg("img/bible-light.webp") + ' role="img" aria-label="An open Bible in morning light"></div><div class="body">' +
@@ -100,7 +123,7 @@ function rHome() {
     '<p class="lbl">Ask yourself</p><p style="margin:0">' + esc(TODAY.q) + '</p>' +
     '<div class="row mt"><button class="mini" data-save="' + esc(TODAY.r) + '" data-text="' + esc(TODAY.v) + '">' + ic("heart") + 'Save</button>' +
     '<button class="mini" data-share="' + esc(TODAY.r) + '" data-text="' + esc(TODAY.v) + '">' + ic("share") + 'Share</button>' +
-    '<button class="mini" data-say="' + esc(TODAY.t + ". " + TODAY.v + " " + TODAY.r + ". " + TODAY.x + " " + TODAY.p) + '" aria-pressed="false">' + ic("listen") + '<span>Listen</span></button>' +
+    '<button class="mini" data-say="' + esc(LINES.devo(TODAY)) + '" data-title="' + esc(TODAY.t) + '" aria-pressed="false">' + ic("listen") + '<span>Listen</span></button>' +
     '<button class="mini" data-t="more" data-focus="note">' + ic("pen") + 'Journal</button></div></div></article>' +
 
     '<div class="sec"><h2>How are you <em>feeling</em>?</h2></div>' +
@@ -159,19 +182,56 @@ function rJ(k, n) {
     '<label class="sr" for="ans">Your answer</label><textarea id="ans" placeholder="Write here. It stays on this device."></textarea>' +
     '<div class="row mt"><button class="btn" data-done="' + k + ',' + s + '">' + ic("check") + (done ? "Save again" : "Complete day " + (s + 1)) + '</button>' +
     '<button class="mini" data-share="' + esc(x[0]) + '" data-text="' + esc(x[1]) + '">' + ic("share") + 'Share</button>' +
-    '<button class="mini" data-say="' + esc("Day " + (s + 1) + ". " + x[4] + ". " + x[1] + " " + x[0] + ". " + x[2] + " " + x[3]) + '" aria-pressed="false">' + ic("listen") + '<span>Listen</span></button></div></article>' +
+    '<button class="mini" data-say="' + esc(LINES.journey(x, s)) + '" data-title="' + esc(j.n + ", day " + (s + 1)) + '" aria-pressed="false">' + ic("listen") + '<span>Listen</span></button></div></article>' +
     '<p class="small">Go at your own pace. There is no wrong way to do this.</p>';
   scrollTo(0, 0);
 }
 
-/* ---------- SPEECH (device voice) ---------- */
+/* ---------- SPEECH: natural voices (Kokoro) with the device voice as the fallback ----------
+   1) Recorded clips: /audio/<voice>/<hash>.mp3, made ahead of time with Kokoro-82M (tools/gen-audio.mjs).
+      /audio/manifest.json lists which lines each voice has. Lines are built by www/js/lines.js.
+   2) On-device Kokoro (kokoro-js, WASM, q8 model, about 92 MB once) for any other text, such as Bible chapters,
+      only after the user downloads it in More. Files are cached by the browser for next time.
+   3) The recording in the default voice, then the device's speechSynthesis, when neither is available. */
+var VOICES = [
+  { id: "af_heart", n: "Heart", d: "Warm, female, calm. The gentlest bedtime reader.", c: "#6d5dfc" },
+  { id: "af_bella", n: "Bella", d: "Bright, female, expressive", c: "#e0559b" },
+  { id: "af_nicole", n: "Nicole", d: "Soft, female, hushed. Lovely with headphones", c: "#8b5cf6" },
+  { id: "af_sarah", n: "Sarah", d: "Gentle, female, steady", c: "#0ea5a4" },
+  { id: "am_michael", n: "Michael", d: "Warm, male, reassuring", c: "#2563eb" },
+  { id: "am_puck", n: "Puck", d: "Friendly, male, conversational", c: "#d97706" },
+  { id: "bf_emma", n: "Emma", d: "Calm, female, British", c: "#be185d" },
+  { id: "bm_george", n: "George", d: "Deep, male, British storyteller", c: "#475569" },
+  { id: "device", n: "Device voice", d: "Your phone\u2019s built-in voice. Works offline, no download", c: "#64748b" }
+];
+var DEFAULT_VOICE = "af_heart";
+var KOKORO = { MODEL: "onnx-community/Kokoro-82M-v1.0-ONNX", DTYPE: "q8", SIZE: "about 92 MB", tts: null, loading: null };
 var SP = { id: 0, end: 0, timer: null, tick: null };
+var AUD = null, MAN = null, HAVE = {};
+function voiceId() { var v = ld("voice", DEFAULT_VOICE); return VOICES.some(function (x) { return x.id === v; }) ? v : DEFAULT_VOICE; }
+function voiceName(id) { var v = VOICES.find(function (x) { return x.id === id; }); return v ? v.n : id; }
+function loadManifest() {
+  if (MAN) return Promise.resolve(MAN);
+  if (location.protocol.indexOf("http") !== 0) return Promise.resolve(null);
+  return fetch("/audio/manifest.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+    MAN = m || { voices: {} }; HAVE = {};
+    for (var v in MAN.voices) { HAVE[v] = {}; MAN.voices[v].forEach(function (h) { HAVE[v][h] = 1; }); }
+    return MAN;
+  }).catch(function () { return null; });
+}
+function clipUrl(v, line) { var h = LINES.hash(line); return HAVE[v] && HAVE[v][h] ? "/audio/" + v + "/" + h + ".mp3" : null; }
+function oneTimeNote() {
+  if (ld("nvnote", 0)) return; sv("nvnote", 1);
+  toast("Natural voice unavailable right now, using your device voice.");
+}
 function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+/* Device voice */
 function sayOne(text) {
   return new Promise(function (res) {
     var done = false, fin = function () { if (!done) { done = true; res(); } };
+    if (!("speechSynthesis" in window)) return fin();
     try {
-      var u = new SpeechSynthesisUtterance(text); u.lang = "en-US"; u.rate = .85; u.pitch = .95;
+      var u = new SpeechSynthesisUtterance(LINES.speakable(text)); u.lang = "en-US"; u.rate = .85; u.pitch = .95;
       var vs = speechSynthesis.getVoices().filter(function (v) { return /^en/i.test(v.lang); });
       var pick = vs.find(function (v) { return /Samantha|Ava|Allison|Serena|Google UK English Female|Karen|Moira/i.test(v.name); }) || vs[0];
       if (pick) u.voice = pick;
@@ -180,24 +240,107 @@ function sayOne(text) {
     setTimeout(fin, Math.max(5000, text.length * 110));
   });
 }
+/* One audio element for the whole app, so iOS keeps playing after the first tap. */
+function audioEl() {
+  if (!AUD) { AUD = new Audio(); AUD.preload = "auto"; AUD.setAttribute("playsinline", ""); }
+  return AUD;
+}
+function playUrl(url, id) {
+  return new Promise(function (res) {
+    var a = audioEl(), done = false;
+    var fin = function (ok) { if (done) return; done = true; a.onended = a.onerror = null; clearInterval(chk); res(ok); };
+    var chk = setInterval(function () { if (id !== SP.id) { try { a.pause(); } catch (e) {} fin(true); } }, 250);
+    a.onended = function () { fin(true); };
+    a.onerror = function () { fin(false); };
+    a.src = url;
+    var p = a.play(); if (p && p.catch) p.catch(function () { fin(false); });
+  });
+}
+function prefetch(url) { if (url && url.indexOf("/audio/") === 0) { try { fetch(url).catch(function () {}); } catch (e) {} } }
+/* On-device Kokoro, loaded only after the user downloads it in More. */
+function kokoroWanted() { return ld("kokoro", "") === "on"; }
+function kokoroLoad(onProgress) {
+  if (KOKORO.tts) return Promise.resolve(KOKORO.tts);
+  if (KOKORO.loading) return KOKORO.loading;
+  var files = {};
+  KOKORO.loading = import("/vendor/kokoro.web.js").then(function (m) {
+    return m.KokoroTTS.from_pretrained(KOKORO.MODEL, {
+      dtype: KOKORO.DTYPE, device: "wasm",
+      progress_callback: function (p) {
+        if (!onProgress || !p || !p.file) return;
+        if (p.total) files[p.file] = [p.loaded || 0, p.total];
+        var a = 0, b = 0; for (var f in files) { a += files[f][0]; b += files[f][1]; }
+        if (b) onProgress(a / b, b);
+      }
+    });
+  }).then(function (t) { KOKORO.tts = t; return t; }, function (e) { KOKORO.loading = null; throw e; });
+  return KOKORO.loading;
+}
+function kokoroUrl(text, v) {
+  return kokoroLoad().then(function (t) {
+    return t.generate(LINES.speakable(text), { voice: v === "device" ? DEFAULT_VOICE : v, speed: 0.9 });
+  }).then(function (a) { return URL.createObjectURL(a.toBlob()); });
+}
+/* Where a line's audio comes from: a recording in the chosen voice, the on-device model, the default recording, or the device voice. */
+function sourceFor(line, v, allowModel) {
+  if (v === "device") return { kind: "device" };
+  var u = clipUrl(v, line); if (u) return { kind: "url", url: u };
+  if (allowModel && kokoroWanted()) return { kind: "model" };
+  u = clipUrl(DEFAULT_VOICE, line); if (u) return { kind: "url", url: u };
+  if (kokoroWanted()) return { kind: "model" };
+  return { kind: "device" };
+}
+function mediaSession(title) {
+  try { if ("mediaSession" in navigator && window.MediaMetadata) navigator.mediaSession.metadata = new MediaMetadata({ title: title || "The Bible Companion", artist: "The Bible Companion", artwork: [{ src: "/icons/icon-512.png", sizes: "512x512", type: "image/png" }] }); } catch (e) {}
+}
 function playLines(lines, opt, btn) {
   opt = opt || {};
-  if (!("speechSynthesis" in window)) { toast("Read-aloud isn\u2019t available on this device."); return; }
   stopSpeech(true);
-  var id = ++SP.id;
+  var id = ++SP.id, v = opt.voice || voiceId();
   if (btn) { btn.setAttribute("aria-pressed", "true"); var sp = $("span", btn); if (sp) sp.textContent = "Stop"; }
   if (opt.mins) {
     SP.end = Date.now() + opt.mins * 6e4;
-    SP.timer = setTimeout(function () { stopSpeech(); toast("Sleep well."); }, opt.mins * 6e4);
+    SP.timer = setTimeout(function () { SP.sleepEnd = true; stopSpeech(); toast("Sleep well."); }, opt.mins * 6e4);
+    /* Sleep-timer fade: music eases out over the last minute. */
+    SP.fade = setTimeout(function () { if (MU.playing) MU.ramp(0, 58); }, Math.max(0, opt.mins * 6e4 - 6e4));
     SP.tick = setInterval(tickTimer, 1000); tickTimer();
   } else SP.end = 0;
+  mediaSession(opt.title);
+  if (MU.s.on) MU.start(2);
+  if (!opt.nobar) npShow(opt.title, v);
+  var srcs = lines.map(function (l) { return sourceFor(l, v, opt.model); });
+  if (srcs.some(function (s) { return s.kind === "device"; }) && !("speechSynthesis" in window) && !srcs.some(function (s) { return s.kind !== "device"; })) {
+    toast("Read-aloud isn\u2019t available on this device."); stopSpeech(); return;
+  }
+  /* Start the first recording inside the tap, which iOS requires for audio. */
+  if (srcs[0] && srcs[0].kind === "url") { var a0 = audioEl(); a0.src = srcs[0].url; var p0 = a0.play(); if (p0 && p0.catch) p0.catch(function () {}); }
+  var pending = {};
+  var modelFor = function (i) {
+    if (!pending[i]) pending[i] = kokoroUrl(lines[i], v).catch(function () { return null; });
+    return pending[i];
+  };
   (async function () {
+    var first = true;
     do {
       for (var i = 0; i < lines.length; i++) {
         if (id !== SP.id) return;
-        await sayOne(lines[i]);
+        var s = srcs[i], ok = false;
+        MU.duck(true);
+        /* Prefetch the next line while this one plays. */
+        var n = (i + 1) % lines.length, ns = srcs[n];
+        if (ns && (i + 1 < lines.length || opt.loop)) { if (ns.kind === "url") prefetch(ns.url); else if (ns.kind === "model") modelFor(n); }
+        if (s.kind === "url") ok = await playUrl(s.url, id);
+        else if (s.kind === "model") {
+          var u = await modelFor(i); delete pending[i];
+          if (id !== SP.id) return;
+          if (u) { ok = await playUrl(u, id); setTimeout(function (x) { URL.revokeObjectURL(x); }.bind(null, u), 1000); }
+        }
         if (id !== SP.id) return;
+        if (!ok) { if (s.kind !== "device") oneTimeNote(); await sayOne(lines[i]); }
+        if (id !== SP.id) return;
+        MU.duck(false);
         await wait(opt.gap || 900);
+        first = false;
       }
     } while (opt.loop && SP.end && Date.now() < SP.end && id === SP.id);
     if (id === SP.id) stopSpeech();
@@ -209,9 +352,12 @@ function tickTimer() {
   el.textContent = SP.end ? m + ":" + (s < 10 ? "0" : "") + s + " left" : "";
 }
 function stopSpeech(quiet) {
-  SP.id++; clearTimeout(SP.timer); clearInterval(SP.tick); SP.end = 0;
+  SP.id++; clearTimeout(SP.timer); clearTimeout(SP.fade); clearInterval(SP.tick); SP.end = 0;
+  npHide(); MU.duck(false);
+  if (SP.sleepEnd) { SP.sleepEnd = false; MU.stop(3); } else if (MU.playing && MU.want) MU.ramp(MU.level(), 1.5);
   try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) {}
-  $$('[aria-pressed="true"][data-say],[aria-pressed="true"][data-speak]').forEach(function (b) { b.setAttribute("aria-pressed", "false"); var sp = $("span", b); if (sp) sp.textContent = b.dataset.label || "Listen"; });
+  try { if (AUD) { AUD.pause(); AUD.removeAttribute("src"); AUD.load(); } } catch (e) {}
+  $$('[aria-pressed="true"][data-say],[aria-pressed="true"][data-speak],[aria-pressed="true"][data-preview],#cl[aria-pressed="true"]').forEach(function (b) { b.setAttribute("aria-pressed", "false"); var sp = $("span", b); if (sp) sp.textContent = b.dataset.label || (b.dataset.preview ? "Preview" : "Listen"); });
   var p = $("#sleepPlay"); if (p) { p.innerHTML = ic("play"); p.setAttribute("aria-label", "Play bedtime wind-down"); }
   var el = $("#tleft"); if (el) el.textContent = "";
 }
@@ -219,24 +365,28 @@ function stopSpeech(quiet) {
 /* ---------- SLEEP ---------- */
 var sleepMins = 0;
 function rSleep() {
+  var mu = musicOn();
   $("#sleep").innerHTML = topbar() +
-    '<p class="eyebrow">Tonight</p><h1>Rest <em>easy</em></h1><p class="lead">Slow down, breathe, and let Scripture be the last thing you hear today.</p>' +
-    '<div class="photo hero" style="margin-top:22px;background-image:url(\'img/sleep-night.webp\')"><div class="in">' +
-    '<span class="tag">Bedtime wind-down</span><span style="flex:1"></span><h2>A quiet <em style="color:#d9eadf">goodnight</em></h2>' +
-    '<p style="margin:6px 0 0">A short wind-down, then calming verses read slowly in your phone\u2019s own voice.</p>' +
-    '<p class="small" style="color:#f1ede3;margin:14px 0 4px" id="tlabel">Stop after</p>' +
+    '<p class="eyebrow">Tonight</p><h1>Rest easy</h1><p class="lead">Slow down, breathe, and let Scripture be the last thing you hear today.</p>' +
+    '<div class="photo sleepcard" style="margin-top:20px"><div class="in">' +
+    '<span class="tag">' + ic("moon") + 'Bedtime wind-down</span>' +
+    '<h2 style="margin-top:16px">A quiet goodnight</h2>' +
+    '<p style="margin:6px 0 0">A short wind-down, then calming verses read slowly in a natural voice, with soft music underneath.</p>' +
+    '<p class="small" style="margin:16px 0 4px" id="tlabel">Stop after</p>' +
     '<div class="seg" role="group" aria-labelledby="tlabel">' + [[0, "When finished"], [15, "15 min"], [30, "30 min"], [45, "45 min"]].map(function (o) {
-      return '<button class="btn clear" data-mins="' + o[0] + '" aria-pressed="' + (o[0] === sleepMins) + '" style="min-height:40px;padding:0 14px">' + o[1] + '</button>';
+      return '<button class="btn clear" data-mins="' + o[0] + '" aria-pressed="' + (o[0] === sleepMins) + '">' + o[1] + '</button>';
     }).join("") + '</div>' +
-    '<div class="player"><button class="play" id="sleepPlay" aria-label="Play bedtime wind-down">' + ic("play") + '</button><div><div class="timer" id="tleft" aria-live="off"></div><div class="small" style="color:#e9efe9">Uses your device\u2019s built-in voice.</div></div></div>' +
+    '<div class="player"><button class="play shine" id="sleepPlay" aria-label="Play bedtime wind-down">' + ic("play") + '</button>' +
+    '<div style="flex:1;min-width:0"><div class="timer" id="tleft" aria-live="off"></div><div class="small" id="vlabel">Voice: ' + esc(voiceName(voiceId())) + '</div></div>' +
+    '<button class="roundbtn" data-music aria-pressed="' + mu + '" aria-label="Background music">' + ic(mu ? "note" : "mute") + '</button></div>' +
     '</div></div>' +
-    '<div class="sec"><h2>Verses for the <em>night</em></h2></div>' +
+    '<div class="sec"><h2>Verses for the night</h2></div>' +
     SL.map(function (v) { return vcard(v); }).join("") +
-    '<div class="card mint"><h3>Before you sleep</h3><ul style="margin:10px 0 0;padding-left:20px">' + WIND.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join("") + '</ul></div>';
+    '<div class="card"><h3>Before you sleep</h3><ul style="margin:10px 0 0;padding-left:20px">' + WIND.map(function (w) { return '<li>' + esc(w) + '</li>'; }).join("") + '</ul></div>';
   styleSeg();
 }
-function styleSeg() { $$("[data-mins]").forEach(function (b) { var on = +b.dataset.mins === sleepMins; b.setAttribute("aria-pressed", String(on)); b.className = on ? "btn light" : "btn clear"; b.style.minHeight = "40px"; b.style.padding = "0 14px"; }); }
-function sleepLines() { return WIND.concat(SL.map(function (v) { return v[1] + " " + v[0].replace(":", ", verse "); }), ["Goodnight. Rest well."]); }
+function styleSeg() { $$("[data-mins]").forEach(function (b) { var on = +b.dataset.mins === sleepMins; b.setAttribute("aria-pressed", String(on)); b.className = on ? "btn light" : "btn clear"; b.style.minHeight = "44px"; b.style.padding = "0 15px"; }); }
+function sleepLines() { return LINES.sleep(WIND, SL); }
 
 /* ---------- PRAY ---------- */
 function rPray(i) {
@@ -262,7 +412,7 @@ function rPray(i) {
     '<div class="row"><button class="mini" data-t="more" data-focus="note">' + ic("pen") + 'Write in my journal</button></div>';
   scrollTo(0, 0);
 }
-function prayerSpeech(p) { return p.s.map(function (x) { return x.replace(/\u201C|\u201D/g, ""); }).map(function (x, k) { return k === 1 ? x + " " + p.vr : x; }); }
+function prayerSpeech(p) { return LINES.prayer(p); }
 
 /* ---------- BIBLE ---------- */
 var cur = { b: ld("lastch", { b: 42, c: 1 }).b, c: 0 };
@@ -299,8 +449,8 @@ function open_(bi, c, verse) {
   var b = BK[bi], pre = b.n + " " + c + ":";
   var m = ALL.filter(function (v) { return v[0].indexOf(pre) === 0; });
   var url = "https://www.bible.com/bible/1/" + b.c + "." + c + ".KJV";
-  $("#chapview").innerHTML = '<article class="card" id="chapcard"><p class="vref" id="cver">Loading</p><h2 style="margin:4px 0 6px">' + esc(b.n + " " + c) + '</h2><div id="ctext" class="ctext small">Loading\u2026</div>' +
-    '<div class="row" style="justify-content:space-between;margin-top:14px"><button class="mini" id="pv">' + ic("back") + 'Previous</button><button class="mini" id="cl" data-label="Listen" aria-pressed="false">' + ic("listen") + '<span>Listen</span></button><button class="mini" id="nx">Next' + ic("chev") + '</button></div>' +
+  $("#chapview").innerHTML = '<article class="card" id="chapcard"><p class="vref" id="cver">Loading</p><h2 style="margin:4px 0 6px">' + esc(b.n + " " + c) + '</h2><div id="ctext" class="ctext small" aria-busy="true"><span class="sr">Loading</span><span class="sk w90"></span><span class="sk"></span><span class="sk w80"></span><span class="sk w90"></span><span class="sk w60"></span></div>' +
+    '<div class="row cnav" style="justify-content:space-between;margin-top:14px"><button class="mini" id="pv">' + ic("back") + 'Previous</button><button class="mini" id="cl" data-label="Listen" aria-pressed="false">' + ic("listen") + '<span>Listen</span></button><button class="mini" id="nx">Next' + ic("chev") + '</button></div>' +
     '<p class="small" style="margin:16px 0 6px">Also available on Bible.com</p><a class="btn ghost" target="_blank" rel="noopener" href="' + url + '">Open chapter</a>' +
     (m.length ? '<p class="lbl">Verses from this chapter in the app</p>' + m.map(function (v) { return vcard(v); }).join("") : "") + '</article>';
   $("#pv").onclick = function () { step(-1); }; $("#nx").onclick = function () { step(1); };
@@ -308,7 +458,8 @@ function open_(bi, c, verse) {
     if (this.getAttribute("aria-pressed") === "true") return stopSpeech();
     var t = ($("#ctext").dataset.plain || "").trim(); if (!t) return toast("The chapter is still loading.");
     var parts = t.match(/[^.;:!?]+[.;:!?]+["\u201D\u2019']?|[^.;:!?]+$/g) || [t];
-    playLines([b.n + ", chapter " + c + "."].concat(parts), { gap: 250 }, this);
+    if (voiceId() !== "device" && !kokoroWanted() && !ld("kohint", 0)) { sv("kohint", 1); toast("Tip: download the natural voice in More to hear chapters in your voice."); }
+    playLines([b.n + ", chapter " + c + "."].concat(parts), { gap: 250, model: true, title: b.n + " " + c }, this);
   };
   loadText(b, c, verse);
   $("#chapview").scrollIntoView({ block: "start" });
@@ -317,7 +468,7 @@ function step(d) { var b = cur.b, c = cur.c + d; if (c < 1) { if (b === 0) retur
 
 function putText(o, label, verse) {
   var el = $("#ctext"); if (!el) return;
-  el.className = "ctext";
+  el.className = "ctext"; el.removeAttribute("aria-busy");
   if (o.verses && o.verses.length) el.innerHTML = o.verses.map(function (v) { return '<span id="v' + v[0] + '"><sup>' + v[0] + '</sup>' + esc(v[1]) + '</span>'; }).join(" ");
   else el.textContent = o.text;
   el.dataset.plain = o.verses && o.verses.length ? o.verses.map(function (v) { return v[1]; }).join(" ") : o.text;
@@ -386,19 +537,40 @@ function search() {
 function addNote(t) { var n = ld("notes", []); n.unshift({ d: new Date().toLocaleDateString(), t: t }); sv("notes", n); }
 function rMore() {
   var rem = ld("remind", { on: false, time: "08:00" }), native = !!(cap() && cap().Plugins && cap().Plugins.LocalNotifications);
-  var th = ld("theme", "system");
+  var th = ld("theme", "system"), vid = voiceId();
   $("#more").innerHTML = topbar() +
     '<p class="eyebrow">Your space</p><h1>Kept <em>close</em></h1><p class="lead">Everything here stays on this device. No account needed.</p>' +
     '<div class="sec"><h2>Saved <em>verses</em></h2></div><div id="favs"></div>' +
     '<div class="sec"><h2>Journal</h2></div>' +
     '<div class="card mint"><p class="lbl" style="margin-top:0">Today\u2019s prompt</p><p class="enc" style="margin:4px 0 12px">' + esc(TODAY.q) + '</p>' +
     '<label class="sr" for="note">Journal entry</label><textarea id="note" placeholder="Write freely. Only you can see this."></textarea><div class="row mt"><button class="btn" id="addNote">' + ic("pen") + 'Save entry</button></div></div><div id="notes"></div>' +
-    '<div class="sec"><h2>Settings</h2></div><div class="list">' +
-    '<div class="li" style="cursor:default"><span class="ic">' + ic("bell") + '</span><span class="t"><b id="remlbl">Daily verse reminder</b><span>' + (native ? "A gentle reminder each day." : "Available in the iPhone and Android app.") + '</span></span>' +
+    '<p class="hdr">Appearance</p><div class="list"><div class="li static wrap"><div class="segc full" role="group" aria-label="Appearance">' +
+    [["light", "Light", "sun"], ["dark", "Dark", "moon"], ["system", "System", "half"]].map(function (o) { return '<button data-theme="' + o[0] + '" aria-pressed="' + (th === o[0]) + '">' + ic(o[2]) + o[1] + '</button>'; }).join("") + '</div></div></div>' +
+    '<p class="foot">System follows your phone\u2019s Light or Dark setting.</p>' +
+
+    '<p class="hdr" id="vhdr">Voice</p><div class="list" role="radiogroup" aria-labelledby="vhdr">' + VOICES.map(function (v) {
+      var on = v.id === vid;
+      return '<div class="li static vrow"><label><input type="radio" name="voice" value="' + v.id + '"' + (on ? " checked" : "") + '>' +
+        '<span class="avatar" style="background:' + v.c + '" aria-hidden="true">' + (v.id === "device" ? ic("wave").replace("<svg", '<svg width="16" height="16"') : v.n[0]) + '</span>' +
+        '<span class="t"><b>' + esc(v.n) + (v.id === DEFAULT_VOICE ? ' <span style="display:inline;font-size:13px;color:var(--label-2)">\u00B7 Default</span>' : '') + '</b><span>' + esc(v.d) + '</span></span></label>' +
+        '<button class="mini" data-preview="' + v.id + '" data-label="Preview" aria-pressed="false" aria-label="Preview ' + esc(v.n) + '">' + ic("play") + '<span>Preview</span></button></div>';
+    }).join("") + '</div>' +
+    '<p class="foot">Natural voices are open-source Kokoro voices, recorded ahead of time and free to use. Heart reads everything. The other voices read Sleep and guided prayers, and use the on-device voice below for anything else, or Heart until it is downloaded. Voices are AI-generated.</p>' +
+
+    '<p class="hdr">Natural voice for Bible chapters</p><div class="list"><div class="li static wrap" id="kobox">' + koRow() + '</div></div>' +
+    '<p class="foot">Runs on this device (no account, no cost). Downloaded once from Hugging Face and saved by your browser. Without it, chapters use your device voice.</p>' +
+
+    '<p class="hdr">Music</p><div class="list">' +
+    '<div class="li static"><span class="ic" style="background:#ff2d55">' + ic("note") + '</span><span class="t"><b id="mulbl">Background music</b></span><label class="switch"><input type="checkbox" id="muOn" aria-labelledby="mulbl"' + (musicOn() ? " checked" : "") + '><span></span></label></div>' +
+    '<div class="li static wrap"><span class="ic" style="background:#8e8e93">' + ic("spk") + '</span><span class="t"><b><label for="muVol">Volume</label></b></span><input type="range" id="muVol" class="full" min="0" max="100" step="1" value="' + Math.round(MU.s.vol * 100) + '" style="--p:' + Math.round(MU.s.vol * 100) + '%"></div>' +
+    '<div class="li static wrap"><span class="ic" style="background:#5856d6">' + ic("sparkle") + '</span><span class="t"><b id="trlbl">Soundscape</b></span><div class="tracks full" role="group" aria-labelledby="trlbl">' +
+    MUSIC.map(function (t) { return '<button class="chip" data-track="' + t.id + '" aria-pressed="' + (MU.s.track === t.id) + '">' + esc(t.n) + '</button>'; }).join("") + '</div></div></div>' +
+    '<p class="foot">Original ambient music by Gwynn LLC. It plays softly under the voice and pauses when you leave the app.</p>' +
+
+    '<p class="hdr">Reminders</p><div class="list">' +
+    '<div class="li static"><span class="ic" style="background:#ff3b30">' + ic("bell") + '</span><span class="t"><b id="remlbl">Daily verse reminder</b><span>' + (native ? "A gentle reminder each day." : "Available in the iPhone and Android app.") + '</span></span>' +
     '<label class="switch"><input type="checkbox" id="remOn" aria-labelledby="remlbl"' + (rem.on && native ? " checked" : "") + (native ? "" : " disabled") + '><span></span></label></div>' +
-    '<div class="li" style="cursor:default"><span class="ic">' + ic("sun") + '</span><span class="t"><b><label for="remTime">Reminder time</label></b></span><input id="remTime" type="time" value="' + esc(rem.time || "08:00") + '" style="width:130px"' + (native ? "" : " disabled") + '></div>' +
-    '<div class="li wrap" style="cursor:default"><span class="ic">' + ic("sleep") + '</span><span class="t"><b id="aplbl">Appearance</b></span><div class="row" role="group" aria-labelledby="aplbl">' +
-    [["system", "Auto"], ["light", "Light"], ["dark", "Dark"]].map(function (o) { return '<button class="mini" data-theme="' + o[0] + '" aria-pressed="' + (th === o[0]) + '">' + o[1] + '</button>'; }).join("") + '</div></div></div>' +
+    '<div class="li static"><span class="ic" style="background:#ff9500">' + ic("sun") + '</span><span class="t"><b><label for="remTime">Reminder time</label></b></span><input id="remTime" type="time" value="' + esc(rem.time || "08:00") + '" style="width:136px;flex:none;background:var(--fill);padding:6px 8px;font-size:16px"' + (native ? "" : " disabled") + '></div></div>' +
 
     '<div class="sec" id="help"><h2>If you need <em>someone</em> now</h2></div>' +
     '<div class="card help"><p style="margin-top:0">If you are thinking about harming yourself, or you are in danger, please reach out right away. You deserve support.</p>' +
@@ -406,11 +578,14 @@ function rMore() {
     '<p class="small" style="margin-bottom:0">988 is the Suicide &amp; Crisis Lifeline in the US, free and open 24 hours a day. For an emergency, call 911. Outside the US, contact your local emergency number or crisis line.</p></div>' +
 
     '<div class="sec"><h2>About</h2></div><div class="list">' +
-    '<a class="li" href="privacy.html"><span class="ic">' + ic("shield") + '</span><span class="t"><b>Privacy &amp; terms</b><span>No account, no ads, no tracking</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a>' +
-    '<a class="li" href="mailto:gwynnllc@proton.me?subject=The%20Bible%20Companion"><span class="ic">' + ic("mail") + '</span><span class="t"><b>Contact support</b><span>gwynnllc@proton.me</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a></div>' +
+    '<a class="li" href="privacy.html"><span class="ic" style="background:#34c759">' + ic("shield") + '</span><span class="t"><b>Privacy &amp; terms</b><span>No account, no ads, no tracking</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a>' +
+    '<a class="li" href="mailto:gwynnllc@proton.me?subject=The%20Bible%20Companion"><span class="ic" style="background:#007aff">' + ic("mail") + '</span><span class="t"><b>Contact support</b><span>gwynnllc@proton.me</span></span>' + ic("chev").replace("<svg", '<svg class="chev"') + '</a></div>' +
     '<p class="small" style="text-align:center;margin-top:18px">The Bible Companion is always free, with no ads and no account. It offers Scripture and encouragement, and is not medical, mental health, or professional counseling. Featured verses are King James Version (public domain).<br>\u00A9 2026 Gwynn LLC</p>';
   $("#addNote").onclick = function () { var v = $("#note").value.trim(); if (!v) return toast("Write something first."); addNote(v); $("#note").value = ""; draw(); toast("Entry saved"); };
   $("#remOn").onchange = function () { remind(this.checked); };
+  $("#muOn").onchange = function () { setMusic(this.checked); };
+  $("#muVol").oninput = function () { this.style.setProperty("--p", this.value + "%"); MU.setVol(this.value / 100); };
+  $$('input[name="voice"]').forEach(function (r) { r.onchange = function () { if (!PREMIUM.voiceAllowed(this.value)) { PREMIUM.showPaywall("voices.extra"); var c = $('input[name="voice"][value="' + voiceId() + '"]'); if (c) c.checked = true; return; } sv("voice", this.value); var l = $("#vlabel"); if (l) l.textContent = "Voice: " + voiceName(this.value); toast("Voice: " + voiceName(this.value)); }; });
   $("#remTime").onchange = function () { var r = ld("remind", { on: false, time: "08:00" }); r.time = this.value || "08:00"; sv("remind", r); if (r.on) remind(true); };
   draw();
 }
@@ -433,15 +608,161 @@ async function remind(on) {
     if (!on) { r.on = false; sv("remind", r); toast("Reminder turned off"); return; }
     var p = await LN.requestPermissions();
     if (p.display !== "granted") { toast("Notifications are turned off in Settings."); $("#remOn").checked = false; return; }
-    var hm = (r.time || "08:00").split(":"), v = DEV[(DN + 1) % DEV.length];
+    var hm = (r.time || "08:00").split(":"), v = devFor(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
     await LN.schedule({ notifications: [{ id: 1, title: "A quiet minute", body: "\u201C" + v.v.slice(0, 90) + (v.v.length > 90 ? "\u2026" : "") + "\u201D " + v.r, schedule: { on: { hour: +hm[0], minute: +hm[1] }, repeats: true, allowWhileIdle: true } }] });
     r.on = true; sv("remind", r); toast("Reminder set for " + r.time);
   } catch (e) { toast("Could not set the reminder."); }
+}
+function isDark() { var t = ld("theme", "system"); return t === "dark" || (t !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
+function themeColor() {
+  var meta = $('meta[name="theme-color"]'); if (!meta) return;
+  meta.setAttribute("content", curTab === "sleep" ? "#0c0a26" : isDark() ? "#05050e" : "#f2f2f7");
 }
 function setTheme(t) {
   sv("theme", t);
   if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme");
   $$("[data-theme]").forEach(function (b) { if (b.tagName === "BUTTON") b.setAttribute("aria-pressed", String(b.dataset.theme === t)); });
+  themeColor();
+}
+
+/* ---------- MUSIC: original ambient loops (Gwynn LLC), Web Audio for gapless looping, volume and ducking ----------
+   Settings in localStorage "music": {on, vol, track}. On by default. Never starts before a tap.
+   Web Audio follows the iPhone ring/silent switch; the music pauses when the app goes to the background. */
+var MUSIC = [
+  { id: "twilight", n: "Twilight", src: "/music/twilight.m4a" },
+  { id: "still-waters", n: "Still Waters", src: "/music/still-waters.m4a" },
+  { id: "gentle-rain", n: "Gentle Rain", src: "/music/gentle-rain.m4a" },
+  { id: "morning-light", n: "Morning Light", src: "/music/morning-light.m4a" }
+];
+var MU = {
+  s: (function () { var d = { on: true, vol: 0.25, track: "twilight" }, m = ld("music", d); return { on: m.on !== false, vol: typeof m.vol === "number" ? Math.min(1, Math.max(0, m.vol)) : .25, track: MUSIC.some(function (t) { return t.id === m.track; }) ? m.track : "twilight" }; })(),
+  ctx: null, gain: null, src: null, bufs: {}, playing: false, ducked: false, want: false,
+  save: function () { sv("music", this.s); },
+  level: function () { return this.s.vol * (this.ducked ? 0.32 : 1); },
+  ensure: function () {
+    var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+    if (!this.ctx) { this.ctx = new AC(); this.gain = this.ctx.createGain(); this.gain.gain.value = 0; this.gain.connect(this.ctx.destination); }
+    if (this.ctx.state === "suspended" && !document.hidden) { try { this.ctx.resume(); } catch (e) {} }
+    return this.ctx;
+  },
+  load: function (id) {
+    var t = MUSIC.find(function (x) { return x.id === id; }) || MUSIC[0], me = this;
+    if (me.bufs[t.id]) return me.bufs[t.id];
+    me.bufs[t.id] = fetch(t.src).then(function (r) { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(function (ab) {
+      return new Promise(function (res, rej) { var p = me.ctx.decodeAudioData(ab, res, rej); if (p && p.then) p.then(res, rej); });
+    }).catch(function (e) { delete me.bufs[t.id]; throw e; });
+    return me.bufs[t.id];
+  },
+  ramp: function (to, secs) {
+    if (!this.ctx) return; var g = this.gain.gain, n = this.ctx.currentTime;
+    g.cancelScheduledValues(n); g.setValueAtTime(g.value, n); g.linearRampToValueAtTime(to, n + Math.max(.05, secs));
+  },
+  /* Call only from a tap (or after one). Fades in over 3 s. */
+  start: function (fade) {
+    if (!this.s.on) return; this.want = true;
+    if (!this.ensure()) return; var me = this;
+    if (me.playing) { me.ramp(me.level(), fade || 1.5); return; }
+    me.playing = true;
+    me.load(me.s.track).then(function (buf) {
+      if (!me.want) { me.playing = false; return; }
+      var src = me.ctx.createBufferSource(); src.buffer = buf; src.loop = true; src.connect(me.gain);
+      src.start(0); me.src = src; me.ramp(me.level(), fade || 3);
+    }).catch(function () { me.playing = false; });
+    musicUi();
+  },
+  stop: function (fade) {
+    this.want = false; if (!this.ctx || !this.playing) { this.playing = false; musicUi(); return; }
+    var me = this, src = me.src; me.ramp(0, fade || 1.2); me.playing = false; me.src = null;
+    setTimeout(function () { try { src && src.stop(); } catch (e) {} }, ((fade || 1.2) + .1) * 1000);
+    musicUi();
+  },
+  duck: function (on) { this.ducked = on; if (this.playing) this.ramp(this.level(), on ? .4 : 1.4); },
+  setVol: function (v) { this.s.vol = v; this.save(); if (this.playing) this.ramp(this.level(), .15); },
+  setTrack: function (id) {
+    this.s.track = id; this.save();
+    if (this.playing) { var me = this; me.stop(1.2); setTimeout(function () { me.start(2); }, 1300); }
+    else if (this.s.on) this.start(2);
+  }
+};
+function musicOn() { return MU.s.on; }
+function setMusic(on) { MU.s.on = !!on; MU.save(); if (on) MU.start(2); else MU.stop(1); musicUi(); }
+function musicUi() {
+  var on = MU.s.on;
+  $$("[data-music]").forEach(function (b) { b.setAttribute("aria-pressed", String(on)); b.innerHTML = ic(on ? "note" : "mute"); b.setAttribute("aria-label", on ? "Turn music off" : "Turn music on"); });
+  var c = $("#muOn"); if (c) c.checked = on;
+}
+document.addEventListener("visibilitychange", function () {
+  if (!MU.ctx) return;
+  try { if (document.hidden) MU.ctx.suspend(); else if (MU.playing) MU.ctx.resume(); } catch (e) {}
+});
+
+/* ---------- On-device Kokoro download row ---------- */
+function koSupported() { return typeof WebAssembly === "object" && "caches" in window && location.protocol.indexOf("http") === 0; }
+function koRow() {
+  if (!koSupported()) return '<span class="ic" style="background:#8e8e93">' + ic("dl") + '</span><span class="t"><b>Not available here</b><span>This device can\u2019t run the voice model. Chapters use the device voice.</span></span>';
+  if (kokoroWanted()) return '<span class="ic" style="background:#34c759">' + ic("check") + '</span><span class="t"><b>Downloaded</b><span>Chapters read in your chosen voice.</span></span><button class="mini" data-kodel>Remove</button>';
+  return '<span class="ic" style="background:#5856d6">' + ic("dl") + '</span><span class="t"><b>Download natural voice</b><span>One time, ' + KOKORO.SIZE + '. Best on Wi\u2011Fi.</span></span><button class="mini" data-koget>' + ic("dl") + '<span>Get</span></button>';
+}
+function koDownload(btn) {
+  var box = $("#kobox"); if (!box) return;
+  btn.disabled = true; $("span", btn).textContent = "0%";
+  if (!$(".prog", box)) box.insertAdjacentHTML("beforeend", '<div class="prog" role="progressbar" aria-label="Voice download" aria-valuemin="0" aria-valuemax="100"><i></i></div>');
+  kokoroLoad(function (f, total) {
+    var pct = Math.round(f * 100), pr = $(".prog", box); if (pr) { $("i", pr).style.width = pct + "%"; pr.setAttribute("aria-valuenow", pct); }
+    var s = $("span", btn); if (s) s.textContent = pct + "%";
+  }).then(function () { sv("kokoro", "on"); box.innerHTML = koRow(); toast("Natural voice ready"); },
+    function () { box.innerHTML = koRow(); toast("Download didn\u2019t finish. Check your connection."); });
+}
+function koRemove() {
+  sv("kokoro", ""); KOKORO.tts = null; KOKORO.loading = null;
+  try { caches.delete("transformers-cache"); } catch (e) {}
+  var box = $("#kobox"); if (box) box.innerHTML = koRow(); toast("Voice removed from this device");
+}
+
+/* ---------- Navigation bar: large title collapses into it on scroll ---------- */
+var NAMES = { home: "Home", sleep: "Sleep", pray: "Pray", bible: "Bible", more: "More" };
+function navSync() {
+  var t = $(".nb-title"); if (!t) return;
+  var sec = $("#" + curTab), h = sec && $("h1", sec);
+  t.textContent = h ? h.textContent : NAMES[curTab] || "";
+  onScroll();
+}
+function onScroll() {
+  var nb = $(".navbar"); if (!nb) return;
+  var sec = $("#" + curTab), h = sec && $("h1", sec), lim = h ? h.getBoundingClientRect().bottom : 60;
+  nb.classList.toggle("scrolled", lim < 50 + (parseFloat(getComputedStyle(nb).paddingTop) || 0));
+}
+addEventListener("scroll", function () { requestAnimationFrame(onScroll); }, { passive: true });
+
+/* ---------- Now playing bar (read-aloud player) ---------- */
+function npShow(title, voice) {
+  var np = $("#np"); if (!np) return;
+  $("b", np).textContent = title || "Read aloud";
+  $(".t span", np).textContent = voice === "device" ? "Device voice" : voiceName(voice) + " \u00B7 natural voice";
+  np.classList.add("on"); document.body.classList.add("playing");
+}
+function npHide() { var np = $("#np"); if (np) np.classList.remove("on"); document.body.classList.remove("playing"); }
+
+/* ---------- Welcome moment (first open) and first-tap music ---------- */
+function welcome() {
+  if (ld("welcomed", 0)) {
+    var once = function () { removeEventListener("click", once, true); removeEventListener("touchend", once, true); if (MU.s.on) MU.start(3); };
+    addEventListener("click", once, true); addEventListener("touchend", once, true);
+    return;
+  }
+  var w = document.createElement("div");
+  w.className = "welcome"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "wtitle");
+  w.innerHTML = '<div class="sky"><div class="stars"></div></div><img src="/icons/icon-192.png" alt="" width="76" height="76"><h1 id="wtitle">Welcome</h1>' +
+    '<p>A quiet place for Scripture, prayer and rest.</p><button class="btn light" id="wgo">Tap to begin</button><p class="fine">Soft music will play. Turn it off anytime with the note button.</p>';
+  document.body.appendChild(w);
+  var go = function (e) {
+    if (e) e.preventDefault();
+    sv("welcomed", 1); if (MU.s.on) MU.start(3);
+    w.classList.add("out"); setTimeout(function () { w.remove(); }, 800);
+    var m = $("#main"); if (m) m.focus({ preventScroll: true });
+  };
+  w.addEventListener("click", go);
+  setTimeout(function () { var b = $("#wgo"); if (b) b.focus(); }, 50);
 }
 
 /* ---------- ROUTER ---------- */
@@ -453,8 +774,8 @@ function show(t, focus) {
   TABS.forEach(function (s) { $("#" + s).hidden = s !== t; });
   $$(".tabbar button").forEach(function (n) { if (n.dataset.t === t) n.setAttribute("aria-current", "page"); else n.removeAttribute("aria-current"); });
   document.body.classList.toggle("night", t === "sleep");
-  var meta = $('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", t === "sleep" ? "#0f1d22" : "#dbe9de");
   R[t]();
+  themeColor(); navSync();
   try { history.replaceState(null, "", t === "home" ? location.pathname : location.pathname + "?tab=" + t); } catch (e) {}
   if (focus && $("#" + focus)) { var f = $("#" + focus); f.scrollIntoView({ block: "center" }); if (f.focus) f.focus({ preventScroll: true }); }
   else scrollTo(0, 0);
@@ -486,18 +807,29 @@ document.addEventListener("click", function (e) {
   }
   if (D.rm) { sv("favs", ld("favs", []).filter(function (x) { return x.r !== D.rm; })); draw(); toast("Removed"); return; }
   if (D.dn !== undefined) { if (!confirm("Delete this journal entry?")) return; var nt = ld("notes", []); nt.splice(+D.dn, 1); sv("notes", nt); draw(); return; }
-  if (D.say) { if (b.getAttribute("aria-pressed") === "true") return stopSpeech(); playLines([D.say], {}, b); return; }
-  if (D.speak) { if (b.getAttribute("aria-pressed") === "true") return stopSpeech(); playLines(prayerSpeech(P[+D.speak]), { gap: 1600 }, b); return; }
+  if (D.say) { if (b.getAttribute("aria-pressed") === "true") return stopSpeech(); playLines([D.say], { title: D.title || "Read aloud" }, b); return; }
+  if (D.speak) { if (b.getAttribute("aria-pressed") === "true") return stopSpeech(); playLines(prayerSpeech(P[+D.speak]), { gap: 1600, title: P[+D.speak].n }, b); return; }
   if (D.p) { rPray(+D.p); return; }
   if (D.pback !== undefined) { stopSpeech(); rPray(); scrollTo(0, 0); return; }
-  if (D.mins !== undefined) { sleepMins = +D.mins; styleSeg(); return; }
+  if (D.mins !== undefined) { if (+D.mins > 15 && !PREMIUM.isPremium("sleep.long")) { PREMIUM.showPaywall("sleep.long"); return; } sleepMins = +D.mins; styleSeg(); return; }
   if (b.id === "sleepPlay") {
     if (SP.id && b.getAttribute("aria-label") === "Stop") { stopSpeech(); return; }
-    playLines(sleepLines(), { loop: sleepMins > 0, mins: sleepMins, gap: 2200 });
+    playLines(sleepLines(), { loop: sleepMins > 0, mins: sleepMins, gap: 2200, title: "Bedtime wind-down", nobar: true });
     b.innerHTML = ic("stop"); b.setAttribute("aria-label", "Stop"); return;
   }
   if (D.open) { var o = D.open.split(","); if (curTab !== "bible") show("bible"); open_(+o[0], +o[1], o[2] ? +o[2] : 0); return; }
   if (D.theme) { setTheme(D.theme); return; }
+  if (D.music !== undefined) { setMusic(!MU.s.on); haptic(); toast(MU.s.on ? "Music on" : "Music off"); return; }
+  if (D.track) {
+    if (!PREMIUM.trackAllowed(D.track)) { PREMIUM.showPaywall("music.extra"); return; }
+    $$("[data-track]").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+    if (!MU.s.on) { MU.s.on = true; musicUi(); }
+    MU.setTrack(D.track); return;
+  }
+  if (D.preview) { if (b.getAttribute("aria-pressed") === "true") return stopSpeech(); playLines([LINES.preview], { voice: D.preview, title: "Preview: " + voiceName(D.preview) }, b); return; }
+  if (D.koget !== undefined) { if (!PREMIUM.isPremium("audio.offline")) { PREMIUM.showPaywall("audio.offline"); return; } koDownload(b); return; }
+  if (D.kodel !== undefined) { koRemove(); return; }
+  if (D.npstop !== undefined) { stopSpeech(); return; }
 });
 
 /* ---------- START ---------- */
@@ -507,6 +839,10 @@ document.addEventListener("click", function (e) {
     return '<li><button data-t="' + t[0] + '">' + ic(t[0]) + '<span>' + t[1] + '</span></button></li>';
   }).join("");
   if ("speechSynthesis" in window) { try { speechSynthesis.getVoices(); } catch (e) {} }
+  loadManifest();
+  musicUi();
+  if (window.matchMedia) { var mq = matchMedia("(prefers-color-scheme: dark)"); var f = function () { themeColor(); }; if (mq.addEventListener) mq.addEventListener("change", f); else if (mq.addListener) mq.addListener(f); }
+  welcome();
   var q0 = new URLSearchParams(location.search).get("tab") || location.hash.replace("#", "");
   if (q0 === "peace") { show("home"); rJ("pic"); } else show(TABS.indexOf(q0) > -1 ? q0 : "home");
   if ("serviceWorker" in navigator && location.protocol === "https:" || location.hostname === "localhost") {

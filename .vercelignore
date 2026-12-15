@@ -3,3 +3,5 @@ ios/
 android/
 node_modules/
 *.zip
+review/
+tools/

@@ -1,0 +1,13 @@
+{
+  "name": "bible-companion-tools",
+  "private": true,
+  "type": "module",
+  "description": "Offline generators for The Bible Companion: natural-voice clips (Kokoro) and original ambient music.",
+  "scripts": {
+    "voices": "node gen-audio.mjs",
+    "music": "python3 gen-music.py"
+  },
+  "dependencies": {
+    "kokoro-js": "1.2.1"
+  }
+}
