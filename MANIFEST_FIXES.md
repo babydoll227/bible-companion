@@ -2,7 +2,7 @@
 
 Checked on 2026-12-14 against the live site https://bible-companion-nu.vercel.app/ (live `manifest.json` is byte-identical to `www/manifest.json` at commit 8af5630).
 
-**Apply these after the redesign lands.** Do not apply now: another agent is reworking `www/`.
+**2026-12-14 update:** applied to this repo's `www/` copy (manifest from the patch; the 7 icons regenerated in sage from the app icon instead of the old indigo art; `icon-96` added to the SW precache). `windows/manifest-fixes.patch` is kept for history, but its icons are the old indigo ones: use **`windows/web-manifest-fixes.patch`** for the live web repo (bible-companion at 731c902). Not deployed yet.
 
 - Patch file: `windows/manifest-fixes.patch`. It is a `git diff --binary` against commit 8af5630, so it also adds the 7 new icon PNGs.
 - If the redesign changed `manifest.json` or `sw.js` and `git apply` fails, use the list below and make the edits by hand. The icon PNGs are also in `windows/www-additions/icons/`.

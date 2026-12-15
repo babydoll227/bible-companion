@@ -10,9 +10,14 @@ Files:
 - `build-msix.sh`: one command for either build (needs `curl`, `unzip` and `python3`, and runs on Linux or macOS).
 - `out/`: build output (git-ignored).
 
-Version: **1.1.0.0**. PWABuilder takes `1.1.0`; the revision part must stay 0 because the Store reserves it. Raise it for every Store upload (1.1.1, 1.2.0, …).
+Version: **1.2.0.0**. PWABuilder takes `1.2.0`; the revision part must stay 0 because the Store reserves it. Raise it for every Store upload (1.1.1, 1.2.0, …).
 
-## Test / sideload build (already built)
+## Status (2026-12-14)
+- Test bundle rebuilt for 1.2.0 from the live sage site: `windows/out/test/The Bible Companion.msixbundle` (identity `com.gwynnllc.biblecompanion`, test publisher). Its tile and logo images come from the live `icons/store-icon-1024.png` (sage).
+- **Store build still blocked on 3 Partner Center values** (Package/Identity/Name, Package/Identity/Publisher, PublisherDisplayName). Jordan does not have them yet; once the name is reserved, run the `store` command below.
+- **Manifest fixes are not live yet.** PWABuilder reads `manifest.json` from the live site, so the fixes (no "free", `orientation: any`, more icon sizes, jump-list icons, `launch_handler`, `edge_side_panel`) only reach the package after they are deployed. `windows/web-manifest-fixes.patch` applies cleanly to the web repo at 731c902 (`git apply windows/web-manifest-fixes.patch` in bible-companion; it also bumps the SW cache to `bc-v7-msstore`). Push it, wait for Vercel, then rebuild the MSIX. The icons it adds are sage, made from the app icon.
+
+## Test / sideload build
 
 ```bash
 ./windows/build-msix.sh test
@@ -40,7 +45,7 @@ Then run this one command (values in quotes, copied exactly):
 Upload `windows/out/store/The Bible Companion.msixbundle` in the submission's **Packages** step. The Store signs it, so you need no certificate.
 This path was tested end to end with dummy values on 2026-12-14, and the generated AppxManifest carried them correctly.
 
-No-terminal alternative: go to https://www.pwabuilder.com/, enter the site URL, then **Package for stores > Windows > Generate package**, and type the same 3 values into the form (Version 1.1.0).
+No-terminal alternative: go to https://www.pwabuilder.com/, enter the site URL, then **Package for stores > Windows > Generate package**, and type the same 3 values into the form (Version 1.2.0).
 
 If Partner Center asks why the restricted `runFullTrust` capability is declared, the answer is that the Edge hosted-app (PWA) runtime that PWABuilder generates requires it. Every PWABuilder package declares it.
 

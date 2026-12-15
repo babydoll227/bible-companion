@@ -3,7 +3,7 @@
   "manifestUrl": "https://bible-companion-nu.vercel.app/manifest.json",
   "name": "The Bible Companion",
   "packageId": "__PACKAGE_IDENTITY_NAME__",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "allowSigning": true,
   "generateModernPackage": true,
   "classicPackage": { "generate": false },

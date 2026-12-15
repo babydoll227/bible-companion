@@ -2,19 +2,53 @@
  "id": "/",
  "name": "The Bible Companion",
  "short_name": "Bible Companion",
- "description": "A quiet, free place for when life feels heavy. Verse of the day, daily devotional, journeys, sleep verses, guided prayer and the Bible.",
+ "description": "A quiet place for when life feels heavy. Verse of the day, daily devotional, journeys, sleep verses, guided prayer and the Bible. No ads, no account.",
  "start_url": "/",
  "scope": "/",
  "display": "standalone",
- "orientation": "portrait",
+ "display_override": [
+  "standalone",
+  "minimal-ui"
+ ],
+ "orientation": "any",
  "background_color": "#f4f2ea",
  "theme_color": "#dbe9de",
  "categories": [
-  "lifestyle",
   "books",
-  "education"
+  "education",
+  "lifestyle"
  ],
  "icons": [
+  {
+   "src": "/icons/icon-48.png",
+   "sizes": "48x48",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-72.png",
+   "sizes": "72x72",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-96.png",
+   "sizes": "96x96",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-128.png",
+   "sizes": "128x128",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-144.png",
+   "sizes": "144x144",
+   "type": "image/png",
+   "purpose": "any"
+  },
   {
    "src": "/icons/icon-192.png",
    "sizes": "192x192",
@@ -22,8 +56,26 @@
    "purpose": "any"
   },
   {
+   "src": "/icons/icon-256.png",
+   "sizes": "256x256",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/icon-384.png",
+   "sizes": "384x384",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
    "src": "/icons/icon-512.png",
    "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "/icons/store-icon-1024.png",
+   "sizes": "1024x1024",
    "type": "image/png",
    "purpose": "any"
   },
@@ -44,8 +96,9 @@
    "url": "/?tab=peace",
    "icons": [
     {
-     "src": "/icons/icon-192.png",
-     "sizes": "192x192"
+     "src": "/icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
     }
    ]
   },
@@ -55,8 +108,9 @@
    "url": "/?tab=sleep",
    "icons": [
     {
-     "src": "/icons/icon-192.png",
-     "sizes": "192x192"
+     "src": "/icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
     }
    ]
   },
@@ -66,8 +120,9 @@
    "url": "/?tab=pray",
    "icons": [
     {
-     "src": "/icons/icon-192.png",
-     "sizes": "192x192"
+     "src": "/icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
     }
    ]
   },
@@ -77,8 +132,9 @@
    "url": "/?tab=bible",
    "icons": [
     {
-     "src": "/icons/icon-192.png",
-     "sizes": "192x192"
+     "src": "/icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
     }
    ]
   },
@@ -88,8 +144,9 @@
    "url": "/?tab=more",
    "icons": [
     {
-     "src": "/icons/icon-192.png",
-     "sizes": "192x192"
+     "src": "/icons/icon-96.png",
+     "sizes": "96x96",
+     "type": "image/png"
     }
    ]
   }
@@ -130,5 +187,11 @@
    "form_factor": "wide",
    "label": "The Bible Companion"
   }
- ]
+ ],
+ "launch_handler": {
+  "client_mode": "focus-existing"
+ },
+ "edge_side_panel": {
+  "preferred_width": 420
+ }
 }

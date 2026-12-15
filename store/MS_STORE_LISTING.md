@@ -1,6 +1,6 @@
 # Microsoft Store listing: The Bible Companion
 
-Developer: Jordan Alex (Gwynn LLC) · Package: MSIX built by PWABuilder (see `windows/README.md`) · Version 1.1.0.0
+Developer: Jordan Alex (Gwynn LLC) · Package: MSIX built by PWABuilder (see `windows/README.md`) · Version 1.2.0.0
 Support email: gwynnllc@proton.me · Website: https://bible-companion-nu.vercel.app/
 Privacy policy URL: **https://bible-companion-nu.vercel.app/privacy.html** (already returns 200; keep it at this path after the redesign)
 
@@ -15,7 +15,7 @@ Privacy policy URL: **https://bible-companion-nu.vercel.app/privacy.html** (alre
 
 **Short description** (shown at the top of the listing on Windows 11, 1,000 max):
 ```
-Verse of the day, Scripture for how you feel, guided prayers and calm sleep verses read aloud. No ads, no account.
+Verse of the day, a devotional for every day of the year, guided prayers and calm sleep verses read aloud in natural voices with soft music. No ads, no account.
 ```
 
 **Description** (10,000 max; adapted from Play, no "always free" claim):
@@ -25,17 +25,18 @@ When life feels heavy, The Bible Companion gives you a quiet place to stop, brea
 No account, no ads and no sign-up. Open the app and start reading.
 
 HOME
-• A verse of the day and a short daily devotional
+• A verse of the day and a new devotional for every day of the year (365 in all), each with a reflection, a prayer and a question to sit with
 • "How are you feeling?" Choose anxiety, stress, fear, grief, loneliness, anger, hope, peace or gratitude, or write it in your own words, and find Scripture that speaks to it
 • Gentle journeys: Peace in Chaos, Calm for Anxious Days, Comfort in Grief and Hold On to Hope, with a reading and a journal prompt each day
 
 SLEEP
-• A bedtime wind-down with calming night verses, read aloud
+• A bedtime wind-down with calming night verses, read aloud in a warm, natural voice
+• Soft background music underneath, which fades out with the sleep timer
 • Sleep timer: stop when finished, or after 15, 30 or 45 minutes
 
 PRAY
 • Guided prayers for anxiety, grief, gratitude, strength and peace
-• Read along or listen
+• Read along, or listen in a natural voice
 • Write your own prayer and keep it in your journal
 
 BIBLE
@@ -43,9 +44,13 @@ BIBLE
 • Search, and move chapter by chapter
 • Chapters you open are saved for reading offline
 
+LISTEN YOUR WAY
+• Eight natural reading voices to choose from (or your computer's own voice), each with a preview
+• Four original soundscapes (Twilight, Still Waters, Gentle Rain, Morning Light) with volume control, or turn music off with one click
+
 MORE
 • Saved verses and a private journal with a daily prompt
-• Light, dark or automatic appearance
+• A calm sage design with Light, Dark or System appearance
 • Share a verse with someone who needs it
 
 YOUR WORDS STAY YOURS
@@ -58,17 +63,19 @@ Scripture quotations are from the King James Version and the World English Bible
 ```
 When Premium ships, add one line such as "Optional Premium adds …" that names exactly what it unlocks, and update the "What's new" text.
 
-**What's new in this version:** `First release on Windows.`
+**What's new in this version:** `First release on Windows: a calm sage design, a devotional for every day of the year, eight natural reading voices and soft background music.`
 
 **Product features** (up to 20, 200 characters each):
-- Verse of the day and daily devotional
+- Verse of the day and a devotional for every day of the year (365)
+- Eight natural reading voices, or your device voice
+- Soft background music with four original soundscapes
 - Find Scripture for how you feel
 - Guided journeys with daily journal prompts
 - Bedtime verses read aloud with a sleep timer
 - Guided prayers to read or listen to
 - KJV and World English Bible, readable offline once opened
 - Private journal and saved verses, kept on your device
-- Light, dark or automatic theme
+- Calm sage design with Light, Dark or System appearance
 
 **Search terms** (up to 7): Bible, KJV, devotional, prayer, Scripture, verse of the day, Christian
 
@@ -77,8 +84,8 @@ When Premium ships, add one line such as "Optional Premium adds …" that names 
 **Developed by:** `Gwynn LLC`
 
 ### Graphics
-- **Screenshots (required, 1 minimum, up to 10, desktop):** PNG, **1366×768 or larger** (1920×1080 recommended; up to 3840×2160), under 50 MB each. Take them in the installed app window on Windows, or with a 1920×1080 browser viewport in app mode: Home, Sleep, Pray, Bible, plus the "How are you feeling?" screen. Add a caption for each (up to 200 characters). **Retake all of them after the redesign.** The existing `screenshots/*.png` are 1080×1920 phone shots and `www/screenshots/wide.png` is 1280×800, so none of them meet the desktop size.
-- **Store logos:** the app's icons come from the package. Optionally upload the **1:1 app tile icon 300×300**: `store/windows-icons/StoreLogo-300.png`. Box art (1080×1080) and poster art (720×1080) are optional; Windows uses them in some featured placements.
+- **Screenshots (required, 1 minimum, up to 10, desktop):** PNG, **1366×768 or larger** (1920×1080 recommended; up to 3840×2160), under 50 MB each. Take them in the installed app window on Windows, or with a 1920×1080 browser viewport in app mode: Home, Sleep, Pray, Bible, plus the "How are you feeling?" screen. Add a caption for each (up to 200 characters). Ready to upload (1920×1080, taken from the live sage site with `store/src/ms-shots.mjs`): `screenshots/desktop-01-home.png` (caption: "A verse of the day on a calm sunrise card"), `desktop-02-devotional.png` ("A short devotional for every day of the year"), `desktop-03-sleep.png` ("Bedtime verses read aloud, with soft music and a sleep timer"), `desktop-04-pray.png` ("Guided prayers to read or listen to"), `desktop-05-bible.png` ("Read the KJV or World English Bible"), `desktop-06-voices.png` ("Choose from eight natural reading voices"), `desktop-07-home-dark.png` ("Light, Dark or System appearance").
+- **Store logos:** the app's icons come from the package. Optionally upload the **1:1 app tile icon 300×300**: `store/windows-icons/StoreLogo-300.png` (sage, from the app icon; regenerate all tiles with `store/src/windows_icons.py`). Box art (1080×1080) and poster art (720×1080) are optional; Windows uses them in some featured placements.
 - Trailers: optional, skip.
 
 ---
