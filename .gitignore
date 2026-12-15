@@ -14,3 +14,4 @@ keystore/
 
 # Android build outputs copied for upload
 release/
+windows/out/

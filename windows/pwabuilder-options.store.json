@@ -1,0 +1,21 @@
+{
+  "url": "https://bible-companion-nu.vercel.app/",
+  "manifestUrl": "https://bible-companion-nu.vercel.app/manifest.json",
+  "name": "The Bible Companion",
+  "packageId": "__PACKAGE_IDENTITY_NAME__",
+  "version": "1.1.0",
+  "allowSigning": true,
+  "generateModernPackage": true,
+  "classicPackage": { "generate": false },
+  "publisher": {
+    "displayName": "__PUBLISHER_DISPLAY_NAME__",
+    "commonName": "__PUBLISHER_CN__"
+  },
+  "resourceLanguage": "en-us",
+  "targetDeviceFamilies": ["Desktop"],
+  "images": {
+    "baseImage": "https://bible-companion-nu.vercel.app/icons/store-icon-1024.png",
+    "backgroundColor": "transparent",
+    "padding": 0.0
+  }
+}
