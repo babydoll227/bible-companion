@@ -16,34 +16,69 @@ h1{font-size:34px;margin:10px 0 4px}h1 em{color:var(--link)}h2{font-size:23px;ma
 a{color:var(--link)}.muted{color:var(--soft);font-size:15px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:4px 20px;margin:18px 0}
 li{margin:6px 0}
+.planned{border-left:4px solid #c9a227;padding-left:14px}
 </style></head>
 <body><main>
 <p><a href="/">&larr; Back to the app</a></p>
 <h1>Privacy &amp; <em>Terms</em></h1>
-<p class="muted">The Bible Companion, by Gwynn LLC. Last updated: December 12, 2026.</p>
+<p class="muted">The Bible Companion (Android app ID com.gwynnllc.biblecompanion, and the web app), by Gwynn LLC. Last updated: December 14, 2026.</p>
 
-<div class="card"><p><strong>In short:</strong> no account, no ads, no tracking, and no payments. Your saved verses, journal and settings stay on your device. The app is always free.</p></div>
+<div class="card">
+<p><strong>In short:</strong> no account, no ads, and nothing you write ever leaves your device. Your saved verses, journal and settings stay on your device. The core app is free.
+<!-- PLANNED-ANALYTICS -->The app counts anonymous usage events to improve it.<!-- /PLANNED-ANALYTICS -->
+<!-- PLANNED-PREMIUM -->An optional Premium subscription is sold through Google Play.<!-- /PLANNED-PREMIUM --></p>
+</div>
 
 <h2>Privacy Policy</h2>
-<p><strong>What we collect.</strong> Nothing that identifies you. The Bible Companion does not ask for your name, email, phone number, contacts, or location, and it uses no analytics, advertising, or tracking tools.</p>
-<p><strong>What stays on your device.</strong> Saved verses, journal entries, journey progress, chapters you have read, your appearance setting and your reminder time are stored only on your device (in its local storage). We cannot see them. Deleting the app or clearing your browser data removes them permanently.</p>
+
+<p><strong>Who we are.</strong> Gwynn LLC publishes The Bible Companion. Contact: <a href="mailto:gwynnllc@proton.me">gwynnllc@proton.me</a>.</p>
+
+<p><strong>No account, no personal details.</strong> The app does not ask for your name, email, phone number, contacts, photos, or precise location, and it shows no ads and uses no advertising or cross-app tracking tools.</p>
+
+<p><strong>What stays on your device.</strong> Saved verses, journal entries and your own prayers, journey progress, Bible chapters you have read, your appearance setting and your reminder time are stored only on your device (in the app&rsquo;s local storage). We cannot see them, and they are never sent to us or to any analytics or payment service. Deleting the app (or clearing the app&rsquo;s or your browser&rsquo;s data) removes them. On Android, if you have turned on Google&rsquo;s device backup, Android may include this app data in your encrypted Google backup so it can be restored to a new phone; that backup is handled by Google under your Google account settings and we cannot access it.</p>
+
 <p><strong>Bible text requests.</strong> When you open a Bible chapter that is not already saved on your device, the app requests it over the internet:</p>
 <ul>
-<li>through our own server function, which asks the <strong>YouVersion</strong> Platform API (by Life.Church) for the chapter, when that service is turned on; and/or</li>
-<li>from <strong>bible-api.com</strong>, a free service that provides the public-domain King James Version (KJV) and World English Bible (WEB).</li>
+<li>through our own server function, which asks the YouVersion Platform API (by Life.Church) for the chapter, when that service is turned on; and/or</li>
+<li>from <a href="https://bible-api.com" rel="noopener">bible-api.com</a>, a free service that provides the public-domain King James Version (KJV) and World English Bible (WEB).</li>
 </ul>
-<p>These requests include only the passage requested (for example, John 3) and standard technical information every web request carries, such as your IP address and device type. They do not include your journal, saved verses, or anything you type elsewhere in the app. YouVersion and bible-api.com handle that information under their own privacy policies.</p>
-<p><strong>Hosting.</strong> The app is hosted by <strong>Vercel</strong> and <strong>Cloudflare</strong> (Cloudflare Pages). Like any web host, they may keep short-lived technical logs (such as IP address, time, and page requested) to deliver the service and keep it secure. We do not use these logs to identify you.</p>
-<p><strong>Read-aloud and reminders.</strong> Read-aloud uses your device&rsquo;s built-in voice; the text is not sent to us. In the iPhone and Android app, the optional daily reminder is scheduled on your device, and you can turn it off at any time in the app or in your device settings.</p>
+<p>These requests contain only the passage requested (for example, John 3) plus the technical information every internet request carries, such as your IP address and device type. They do not include your journal, saved verses, or anything you type in the app. Those services handle that information under their own privacy policies.</p>
+
+<p><strong>Audio and voice downloads.</strong> Read-aloud uses audio files that come with the app or your device&rsquo;s built-in voice. The app may also offer to download a voice model so read-aloud can run on your device. Downloading audio or a voice model is an ordinary file download: it sends no personal information, and the text being read aloud is processed on your device and is not sent to us.</p>
+
+<p><strong>Hosting.</strong> The web version is hosted by Vercel and Cloudflare. Like any web host, they may keep short-lived technical logs (such as IP address, time and page requested) to deliver the service and keep it secure. We do not use these logs to identify you.</p>
+
+<!-- PLANNED-ANALYTICS: remove this whole section (and the matching line in "In short") if anonymous analytics are not added -->
+<div class="planned">
+<p><strong>Anonymous usage analytics.</strong> To learn which parts of the app help people and to improve it, the app sends anonymous usage events to our analytics provider, Mixpanel, Inc. Examples: the app was opened, onboarding was completed, a tab or feature was used, the Premium screen was shown, a purchase was started or completed. Each event carries a random ID created by the app (not your name, email, advertising ID, or phone number), the time, the app version, and basic device information such as operating-system version, device model, language and approximate country. Events never include your journal, prayers, saved verses, search words, or anything else you type. We do not sell this data or use it for advertising, and we do not combine it with information that identifies you. Mixpanel processes it on our behalf as a service provider. You can ask us to delete the analytics data tied to your app&rsquo;s random ID by writing to the contact address below; reinstalling the app also starts a new random ID.</p>
+</div>
+<!-- /PLANNED-ANALYTICS -->
+
+<!-- PLANNED-PREMIUM: remove this whole section (and the matching line in "In short") if the Premium subscription is not added -->
+<div class="planned">
+<p><strong>Optional Premium subscription.</strong> The core app is free. If you choose to buy the optional Premium subscription, the purchase is made through Google Play. Google processes your payment under the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>; we never receive your card or bank details. To check whether Premium is active and to restore it on a new device, the app uses RevenueCat, Inc., which receives purchase information from Google Play (such as the product bought, purchase and renewal dates, price and currency, country, and the store&rsquo;s purchase token) together with an anonymous app user ID. RevenueCat processes this on our behalf under its own privacy policy, and we may see purchase records and totals in RevenueCat&rsquo;s dashboard. This information is not linked to your name or email by us. You can manage or cancel a subscription at any time in the Google Play app under Payments &amp; subscriptions.</p>
+</div>
+<!-- /PLANNED-PREMIUM -->
+
+<p><strong>Reminders.</strong> In the Android and iPhone apps, the optional daily reminder is scheduled on your device. The app asks for notification permission only when you turn the reminder on, and you can turn it off at any time in the app or in your device settings.</p>
+
 <p><strong>Sharing.</strong> When you tap Share, your device&rsquo;s share sheet opens and you choose where the verse goes. We do not see what you share.</p>
-<p><strong>Children.</strong> The app is suitable for all ages, is not directed to children under 13, and does not knowingly collect personal information from anyone.</p>
-<p><strong>Your choices.</strong> Because we hold no personal data about you, there is nothing for us to export or delete. You stay in control of everything on your device.</p>
-<p><strong>Changes.</strong> If this policy changes, we will update the date above. If we ever add a feature that collects data, we will say so here first and update the store privacy labels.</p>
+
+<p><strong>Children.</strong> The app is suitable for all ages but is not directed to children under 13, and we do not knowingly collect personal information from children.</p>
+
+<p><strong>Security and retention.</strong> All network requests made by the app use encrypted connections (HTTPS).<!-- PLANNED-ANALYTICS --> Anonymous analytics events are kept for up to 24 months and then deleted.<!-- /PLANNED-ANALYTICS --><!-- PLANNED-PREMIUM --> Purchase records are kept as long as needed to provide Premium and to meet tax and accounting rules.<!-- /PLANNED-PREMIUM --></p>
+
+<p><strong>Your choices and rights.</strong> Everything you write stays on your device and is under your control. Depending on where you live (for example, under the GDPR or US state privacy laws), you may have the right to ask what data we hold about you and to have it deleted. Because we do not know who you are, please include the details needed to find the records (for example, the purchase order number from your Google Play receipt) when you write to us. We will answer within 30 days.</p>
+
+<p><strong>Changes.</strong> If this policy changes, we will update the date above and, for significant changes, mention it in the app. We will update the store&rsquo;s data-safety answers at the same time.</p>
 
 <h2>Terms of Use</h2>
-<p>The Bible Companion offers Scripture, devotionals and prayers for personal encouragement, free of charge. It is not medical, mental health, legal, or other professional advice, and it does not replace care from a qualified professional. Please keep following the care plan you have with your doctor or counselor.</p>
+<p>The Bible Companion offers Scripture, devotionals and prayers for personal encouragement. It is not medical, mental health, legal, or other professional advice, and it does not replace care from a qualified professional. Please keep following the care plan you have with your doctor or counselor.</p>
 <p><strong>If you are in crisis</strong>, call or text <a href="tel:988">988</a> (Suicide &amp; Crisis Lifeline, US) or call <a href="tel:911">911</a>. Outside the US, contact your local emergency number.</p>
-<p><strong>Scripture.</strong> Featured verses, devotionals and journeys quote the King James Version (public domain). The World English Bible is public domain. Text from YouVersion remains the property of each translation&rsquo;s copyright holder and is shown with its notice. Devotional, journey and prayer text is &copy; 2026 Gwynn LLC. Photographs and illustrations were created for this app.</p>
+<!-- PLANNED-PREMIUM -->
+<p class="planned"><strong>Subscriptions.</strong> Premium is billed by Google Play at the price shown before you buy, renews automatically until you cancel, and can be cancelled at any time in Google Play. Refunds follow Google Play&rsquo;s refund policies. Cancelling keeps Premium active until the end of the period you paid for. The free features stay free.</p>
+<!-- /PLANNED-PREMIUM -->
+<p><strong>Scripture.</strong> Featured verses, devotionals and journeys quote the King James Version (public domain). The World English Bible is public domain. Text from YouVersion remains the property of each translation&rsquo;s copyright holder and is shown with its notice. Devotional, journey and prayer text &copy; 2026 Gwynn LLC. Images and the app icon were created for this app.</p>
 <p><strong>Fonts.</strong> Fraunces, used under the SIL Open Font License.</p>
 <p>The app is provided &ldquo;as is,&rdquo; without warranties of any kind. To the extent the law allows, Gwynn LLC is not liable for any loss arising from use of the app.</p>
 

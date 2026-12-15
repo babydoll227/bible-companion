@@ -1,0 +1,20 @@
+def bcSdk = providers.gradleProperty('playTargetSdk').getOrElse('35').toInteger()
+ext {
+    minSdkVersion = 23
+    // Capacitor 7 default is API 35. Google Play has required API 36 for NEW apps and
+    // updates since 31 Aug 2026, so build the upload with:  ./gradlew bundleRelease -PplayTargetSdk=36
+    // (or change the '35' default on the first line to '36' once tested on Android 16).
+    compileSdkVersion = bcSdk
+    targetSdkVersion = bcSdk
+    androidxActivityVersion = '1.9.2'
+    androidxAppCompatVersion = '1.7.0'
+    androidxCoordinatorLayoutVersion = '1.2.0'
+    androidxCoreVersion = '1.15.0'
+    androidxFragmentVersion = '1.8.4'
+    coreSplashScreenVersion = '1.0.1'
+    androidxWebkitVersion = '1.12.1'
+    junitVersion = '4.13.2'
+    androidxJunitVersion = '1.2.1'
+    androidxEspressoCoreVersion = '3.6.1'
+    cordovaAndroidVersion = '10.1.1'
+}

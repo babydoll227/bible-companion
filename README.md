@@ -58,3 +58,18 @@ Bump `V` in `www/sw.js` and the `?v=` numbers in `index.html` and `sw.js` so pho
 
 ## Credits
 Featured verses: King James Version (public domain). WEB: public domain. Devotional, journey and prayer text © 2026 Gwynn LLC. Images were generated for this app. Font: Fraunces (SIL Open Font License, `www/fonts/OFL.txt`).
+
+## Android release (Google Play)
+The Android project is in `android/` (Capacitor 7). Web files are copied in by `npx cap sync android`, so a new `www/` needs no Android changes.
+```
+npm install
+npx cap sync android
+cd android
+./gradlew bundleRelease -PplayTargetSdk=36   # signed AAB -> app/build/outputs/bundle/release/app-release.aab
+./gradlew assembleRelease -PplayTargetSdk=36 # signed APK for sideloading tests
+```
+- Needs JDK 21 and the Android SDK (platform 36 and 35, build-tools 34/35). `android/local.properties` holds `sdk.dir`.
+- Signing: `keystore/upload.jks` + `keystore/README-secret.txt` (both git-ignored, keep backups). Without them the release build is unsigned.
+- Version: `versionCode`/`versionName` in `android/app/build.gradle`. Bump `versionCode` for every upload.
+- Icon and splash sources are in `assets/` (regenerate with `python3 store/src/icon_art.py` then `npx @capacitor/assets generate --android`).
+- Store listing, Data safety answers, screenshots and the feature graphic are in `store/`. `store/privacy-policy.html` = `www/privacy.html`.

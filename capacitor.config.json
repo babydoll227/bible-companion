@@ -3,9 +3,17 @@
   "appName": "The Bible Companion",
   "webDir": "www",
   "backgroundColor": "#f4f2ea",
-  "ios": { "contentInset": "never", "backgroundColor": "#f4f2ea" },
-  "android": { "backgroundColor": "#f4f2ea" },
+  "ios": {
+    "contentInset": "never",
+    "backgroundColor": "#f4f2ea"
+  },
+  "android": {
+    "backgroundColor": "#f4f2ea",
+    "adjustMarginsForEdgeToEdge": "auto"
+  },
   "plugins": {
-    "LocalNotifications": { "iconColor": "#3d5a46" }
+    "LocalNotifications": {
+      "iconColor": "#3d5a46"
+    }
   }
 }

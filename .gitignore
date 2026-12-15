@@ -6,3 +6,11 @@ ios/App/Pods/
 *.zip
 .env
 .env.*
+
+# Android signing secrets
+keystore/
+*.jks
+*.keystore
+
+# Android build outputs copied for upload
+release/
