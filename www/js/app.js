@@ -52,6 +52,21 @@ function devFor(d) {
 var TODAY = devFor(now);
 var VOTD = ALL[(DN * 5) % ALL.length];
 
+/* Tab bar icons: thin rounded line (.o) and filled (.f) variants, 24 px grid, 1.6 stroke */
+var TI = {
+  home: '<path class="o" d="M4.2 10.4 12 4.1l7.8 6.3V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5a1 1 0 0 0-1-1h-3.6a1 1 0 0 0-1 1v5H5.8A1.6 1.6 0 0 1 4.2 19Z"/>' +
+        '<path class="f" fill="currentColor" d="M4.2 10.4 12 4.1l7.8 6.3V19a1.6 1.6 0 0 1-1.6 1.6h-3.4v-5a1 1 0 0 0-1-1h-3.6a1 1 0 0 0-1 1v5H5.8A1.6 1.6 0 0 1 4.2 19Z"/>',
+  sleep: '<g class="o"><path d="M19.6 14.6A7.9 7.9 0 0 1 9.4 4.4a8 8 0 1 0 10.2 10.2Z"/><path d="M16.5 3.6v3M15 5.1h3"/></g>' +
+         '<g class="f"><path fill="currentColor" d="M19.6 14.6A7.9 7.9 0 0 1 9.4 4.4a8 8 0 1 0 10.2 10.2Z"/><path d="M16.5 3.6v3M15 5.1h3"/></g>',
+  pray: '<g class="o"><path d="M12 3c-1.8 1.6-2.8 4.3-2.8 7.2v3.3L12 15.8l2.8-2.3v-3.3c0-2.9-1-5.6-2.8-7.2Z"/><path d="M12 3v12.8"/><path d="M9.2 12.3 6.8 14.6a2 2 0 0 0-.4 2.3L8 20.5M14.8 12.3l2.4 2.3a2 2 0 0 1 .4 2.3L16 20.5"/></g>' +
+        '<g class="f"><path fill="currentColor" d="M11.3 3.7C9.9 5.4 9.2 7.7 9.2 10.2v3.3l2.1 1.7Z"/><path fill="currentColor" d="M12.7 3.7c1.4 1.7 2.1 4 2.1 6.5v3.3l-2.1 1.7Z"/><path d="M9.2 12.3 6.8 14.6a2 2 0 0 0-.4 2.3L8 20.5M14.8 12.3l2.4 2.3a2 2 0 0 1 .4 2.3L16 20.5"/></g>',
+  bible: '<g class="o"><path d="M12 6.6C10.2 5.3 7.6 4.6 4.6 4.6a1 1 0 0 0-1 1v11.6a1 1 0 0 0 1 1c3 0 5.6.7 7.4 2 1.8-1.3 4.4-2 7.4-2a1 1 0 0 0 1-1V5.6a1 1 0 0 0-1-1c-3 0-5.6.7-7.4 2Z"/><path d="M12 6.6v13.6"/></g>' +
+         '<g class="f" fill="currentColor"><path d="M11.2 6.1C9.4 5.1 7.1 4.6 4.6 4.6a1 1 0 0 0-1 1v11.6a1 1 0 0 0 1 1c2.5 0 4.8.5 6.6 1.5Z"/><path d="M12.8 6.1c1.8-1 4.1-1.5 6.6-1.5a1 1 0 0 1 1 1v11.6a1 1 0 0 1-1 1c-2.5 0-4.8.5-6.6 1.5Z"/></g>',
+  more: '<g class="o"><circle cx="12" cy="12" r="8.4"/><circle cx="8.2" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r=".9" fill="currentColor" stroke="none"/><circle cx="15.8" cy="12" r=".9" fill="currentColor" stroke="none"/></g>' +
+        '<g class="f"><mask id="tmore"><rect width="24" height="24" fill="#fff"/><circle cx="8.2" cy="12" r="1.15"/><circle cx="12" cy="12" r="1.15"/><circle cx="15.8" cy="12" r="1.15"/></mask><circle cx="12" cy="12" r="9.2" fill="currentColor" stroke="none" mask="url(#tmore)"/></g>'
+};
+function tic(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + TI[n] + '</svg>'; }
+
 var I = {
   home: '<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/>',
   sleep: '<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/>',
@@ -110,7 +125,7 @@ function jprog(k) { var p = ld("prog", {}); return (p[k] || []).filter(function 
 function rHome() {
   var h = topbar() +
     '<p class="eyebrow">' + esc(dateLine()) + '</p><h1>Good <em>' + greetWord() + '</em></h1><p class="lead">You are not alone today. Take a quiet moment here.</p>' +
-    '<div class="photo hero twi shine" style="margin-top:20px"><span class="ph" style="background-image:url(\'img/hero-sunrise.webp\')" aria-hidden="true"></span><div class="in">' +
+    '<div class="photo hero sun shine" style="margin-top:20px"><span class="ph" style="background-image:url(\'img/hero-sunrise.webp\')" aria-hidden="true"></span><div class="in">' +
     '<span class="tag">' + ic("sun").replace('aria-hidden="true"', 'aria-hidden="true" width="14" height="14"') + 'Verse of the day</span>' +
     '<blockquote>\u201C' + esc(VOTD[1]) + '\u201D</blockquote><div class="ref">' + esc(VOTD[0]) + ' \u00B7 KJV</div><span class="grow"></span>' + acts(VOTD[0], VOTD[1], true) + '</div></div>' +
 
@@ -194,9 +209,9 @@ function rJ(k, n) {
       only after the user downloads it in More. Files are cached by the browser for next time.
    3) The recording in the default voice, then the device's speechSynthesis, when neither is available. */
 var VOICES = [
-  { id: "af_heart", n: "Heart", d: "Warm, female, calm. The gentlest bedtime reader.", c: "#6d5dfc" },
+  { id: "af_heart", n: "Heart", d: "Warm, female, calm. The gentlest bedtime reader.", c: "#5e7c65" },
   { id: "af_bella", n: "Bella", d: "Bright, female, expressive", c: "#e0559b" },
-  { id: "af_nicole", n: "Nicole", d: "Soft, female, hushed. Lovely with headphones", c: "#8b5cf6" },
+  { id: "af_nicole", n: "Nicole", d: "Soft, female, hushed. Lovely with headphones", c: "#8c6d34" },
   { id: "af_sarah", n: "Sarah", d: "Gentle, female, steady", c: "#0ea5a4" },
   { id: "am_michael", n: "Michael", d: "Warm, male, reassuring", c: "#2563eb" },
   { id: "am_puck", n: "Puck", d: "Friendly, male, conversational", c: "#d97706" },
@@ -563,7 +578,7 @@ function rMore() {
     '<p class="hdr">Music</p><div class="list">' +
     '<div class="li static"><span class="ic" style="background:#ff2d55">' + ic("note") + '</span><span class="t"><b id="mulbl">Background music</b></span><label class="switch"><input type="checkbox" id="muOn" aria-labelledby="mulbl"' + (musicOn() ? " checked" : "") + '><span></span></label></div>' +
     '<div class="li static wrap"><span class="ic" style="background:#8e8e93">' + ic("spk") + '</span><span class="t"><b><label for="muVol">Volume</label></b></span><input type="range" id="muVol" class="full" min="0" max="100" step="1" value="' + Math.round(MU.s.vol * 100) + '" style="--p:' + Math.round(MU.s.vol * 100) + '%"></div>' +
-    '<div class="li static wrap"><span class="ic" style="background:#5856d6">' + ic("sparkle") + '</span><span class="t"><b id="trlbl">Soundscape</b></span><div class="tracks full" role="group" aria-labelledby="trlbl">' +
+    '<div class="li static wrap"><span class="ic" style="background:#86a08a">' + ic("sparkle") + '</span><span class="t"><b id="trlbl">Soundscape</b></span><div class="tracks full" role="group" aria-labelledby="trlbl">' +
     MUSIC.map(function (t) { return '<button class="chip" data-track="' + t.id + '" aria-pressed="' + (MU.s.track === t.id) + '">' + esc(t.n) + '</button>'; }).join("") + '</div></div></div>' +
     '<p class="foot">Original ambient music by Gwynn LLC. It plays softly under the voice and pauses when you leave the app.</p>' +
 
@@ -616,7 +631,7 @@ async function remind(on) {
 function isDark() { var t = ld("theme", "system"); return t === "dark" || (t !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches); }
 function themeColor() {
   var meta = $('meta[name="theme-color"]'); if (!meta) return;
-  meta.setAttribute("content", curTab === "sleep" ? "#0c0a26" : isDark() ? "#05050e" : "#f2f2f7");
+  meta.setAttribute("content", curTab === "sleep" ? "#0c0a26" : isDark() ? "#17231d" : "#e6efe7");
 }
 function setTheme(t) {
   sv("theme", t);
@@ -701,7 +716,7 @@ function koSupported() { return typeof WebAssembly === "object" && "caches" in w
 function koRow() {
   if (!koSupported()) return '<span class="ic" style="background:#8e8e93">' + ic("dl") + '</span><span class="t"><b>Not available here</b><span>This device can\u2019t run the voice model. Chapters use the device voice.</span></span>';
   if (kokoroWanted()) return '<span class="ic" style="background:#34c759">' + ic("check") + '</span><span class="t"><b>Downloaded</b><span>Chapters read in your chosen voice.</span></span><button class="mini" data-kodel>Remove</button>';
-  return '<span class="ic" style="background:#5856d6">' + ic("dl") + '</span><span class="t"><b>Download natural voice</b><span>One time, ' + KOKORO.SIZE + '. Best on Wi\u2011Fi.</span></span><button class="mini" data-koget>' + ic("dl") + '<span>Get</span></button>';
+  return '<span class="ic" style="background:#86a08a">' + ic("dl") + '</span><span class="t"><b>Download natural voice</b><span>One time, ' + KOKORO.SIZE + '. Best on Wi\u2011Fi.</span></span><button class="mini" data-koget>' + ic("dl") + '<span>Get</span></button>';
 }
 function koDownload(btn) {
   var box = $("#kobox"); if (!box) return;
@@ -836,7 +851,7 @@ document.addEventListener("click", function (e) {
 (function init() {
   var nav = $("#tabs");
   nav.innerHTML = [["home", "Home"], ["sleep", "Sleep"], ["pray", "Pray"], ["bible", "Bible"], ["more", "More"]].map(function (t) {
-    return '<li><button data-t="' + t[0] + '">' + ic(t[0]) + '<span>' + t[1] + '</span></button></li>';
+    return '<li><button data-t="' + t[0] + '">' + tic(t[0]) + '<span>' + t[1] + '</span></button></li>';
   }).join("");
   if ("speechSynthesis" in window) { try { speechSynthesis.getVoices(); } catch (e) {} }
   loadManifest();

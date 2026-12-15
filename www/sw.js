@@ -1,10 +1,10 @@
 /* The Bible Companion service worker. Bump V on every release. */
-const V = "bc-v5-2026-12-14";
+const V = "bc-v6-2026-12-14";
 /* Media cache survives app updates: voice clips and music are cached the first time they play. */
 const MEDIA = "bc-media-v1";
 const FILES = [
   "/", "/index.html", "/privacy.html", "/404.html", "/manifest.json",
-  "/css/app.css?v=5", "/js/theme.js?v=5", "/js/data.js?v=5", "/js/devotionals.js?v=5", "/js/lines.js?v=5", "/js/premium.js?v=5", "/js/app.js?v=5",
+  "/css/app.css?v=6", "/js/theme.js?v=6", "/js/data.js?v=6", "/js/devotionals.js?v=6", "/js/lines.js?v=6", "/js/premium.js?v=6", "/js/app.js?v=6",
   "/fonts/fraunces.woff2", "/fonts/fraunces-italic.woff2",
   "/icons/icon-192.png", "/icons/icon-512.png", "/icons/maskable-512.png", "/icons/apple-touch-icon.png",
   "/img/hero-sunrise.webp", "/img/bible-light.webp", "/img/calm-water.webp", "/img/forest-path.webp",
