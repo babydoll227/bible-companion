@@ -5,7 +5,8 @@
 <title>The Bible Companion</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="A quiet, free place for when life feels heavy. Verse of the day, daily devotional, Scripture for how you feel, sleep verses, guided prayers and the Bible. No ads, no account.">
-<meta name="theme-color" content="#dbe9de">
+<meta name="theme-color" content="#e6efe7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17231d" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -16,11 +17,16 @@
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="preload" href="/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/img/hero-sunrise.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="/css/app.css?v=4">
-<script src="/js/theme.js"></script>
+<link rel="stylesheet" href="/css/app.css?v=6">
+<script src="/js/theme.js?v=6"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<div class="sky" aria-hidden="true"><div class="stars"></div></div>
+<header class="navbar"><div class="nb-in"><span></span><span class="nb-title" aria-hidden="true"></span><div class="nb-r">
+  <button class="nbtn" data-music aria-label="Turn music off" aria-pressed="true"></button>
+  <button class="nbtn" data-t="more" data-focus="help" aria-label="Get help now"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z"/></svg></button>
+</div></div></header>
 <main id="main" tabindex="-1">
   <section class="tab" id="home" aria-label="Home"></section>
   <section class="tab" id="sleep" aria-label="Sleep" hidden></section>
@@ -29,9 +35,15 @@
   <section class="tab" id="more" aria-label="More" hidden></section>
   <noscript><p>The Bible Companion needs JavaScript turned on.</p></noscript>
 </main>
+<div class="np" id="np" role="region" aria-label="Now playing"><span class="wave" aria-hidden="true"><i></i><i></i><i></i></span><span class="t"><b></b><span></span></span>
+  <button class="nbtn" data-music aria-label="Turn music off" aria-pressed="true"></button>
+  <button class="nbtn" data-npstop aria-label="Stop reading"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></svg></button></div>
 <nav class="tabbar" aria-label="Main"><ul id="tabs"></ul></nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
-<script src="/js/data.js?v=4"></script>
-<script src="/js/app.js?v=4"></script>
+<script src="/js/data.js?v=6"></script>
+<script src="/js/devotionals.js?v=6"></script>
+<script src="/js/lines.js?v=6"></script>
+<script src="/js/premium.js?v=6"></script>
+<script src="/js/app.js?v=6"></script>
 </body>
 </html>

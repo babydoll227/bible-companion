@@ -3,8 +3,8 @@ Run: python3 store/src/icon_art.py  (writes store/icon-1024.png, store/play-icon
 import math, os
 from PIL import Image, ImageDraw, ImageFilter
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BG_TOP=(250,247,240); BG_BOT=(241,236,252)
-INDIGO=(67,56,202); INDIGO_D=(49,46,129); WARM=(245,166,35); WARM_L=(255,214,140)
+BG_TOP=(244,242,234); BG_BOT=(230,239,231)
+INDIGO=(111,140,116); INDIGO_D=(86,114,93); WARM=(245,166,35); WARM_L=(255,214,140)  # INDIGO names kept; now sage
 def lerp(a,b,t): return tuple(int(a[i]+(b[i]-a[i])*t) for i in range(len(a)))
 def background(w,h=None):
     h=h or w; im=Image.new('RGB',(w,h)); d=ImageDraw.Draw(im)
@@ -34,7 +34,7 @@ def foreground(size, scale=1.0, glow_strength=0.85):
             for i in range(31):
                 t=0.18+0.62*i/30
                 pts.append(P(512+s*300*t, 620+k*40-70*math.sin(math.pi*t*0.9)*0.6*(1-k*0.25)-30*t+k*6))
-            d.line(pts,fill=(199,196,236,255),width=int(12*u),joint='curve')
+            d.line(pts,fill=(201,221,206,255),width=int(12*u),joint='curve')
     d.line([P(512,548),P(512,770)],fill=INDIGO_D+(255,),width=int(10*u))
     return fg
 if __name__=='__main__':
@@ -45,6 +45,6 @@ if __name__=='__main__':
     full.save(f'{ROOT}/assets/icon-only.png')
     fgA=foreground(S,0.95).resize((1024,1024),Image.LANCZOS); fgA.save(f'{ROOT}/assets/icon-foreground.png')
     background(1024).save(f'{ROOT}/assets/icon-background.png')
-    for name,bg in (('splash.png',(250,247,240)),('splash-dark.png',(24,22,48))):
+    for name,bg in (("splash.png",(244,242,234)),("splash-dark.png",(18,26,22))):
         im=Image.new('RGBA',(2732,2732),bg+(255,)); f=foreground(S,1.0, 0.85 if bg[0]>100 else 0.35).resize((900,900),Image.LANCZOS)
         im.alpha_composite(f,((2732-900)//2,(2732-900)//2)); im.convert('RGB').save(f'{ROOT}/assets/{name}')

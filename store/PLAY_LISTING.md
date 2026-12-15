@@ -1,6 +1,6 @@
 # Google Play listing: The Bible Companion
 
-Publisher: **Gwynn LLC** · Package: `com.gwynnllc.biblecompanion` · Version 1.1.0 (versionCode 1)
+Publisher: **Gwynn LLC** · Package: `com.gwynnllc.biblecompanion` · Version 1.2.0 (versionCode 2)
 Support email: gwynnllc@proton.me · Privacy policy URL: `https://YOUR-DOMAIN/privacy.html` (host `store/privacy-policy.html`, already copied to `www/privacy.html`)
 
 > Sections marked **[PLANNED: PREMIUM]** or **[PLANNED: ANALYTICS]** describe features that are not in the code yet
@@ -16,7 +16,7 @@ Support email: gwynnllc@proton.me · Privacy policy URL: `https://YOUR-DOMAIN/pr
 **App name** (30 max): `The Bible Companion` (19)
 
 **Short description** (80 max):
-`Verse of the day, Scripture for how you feel, prayers and calm sleep verses.` (76)
+`Verse of the day, daily devotionals, prayers and sleep verses in a calm voice.` (79)
 
 **Full description** (4,000 max, ~1,750 used):
 
@@ -26,17 +26,18 @@ When life feels heavy, The Bible Companion gives you a quiet place to stop, brea
 No account, no ads and no sign-up. Open the app and start reading.
 
 HOME
-• A verse of the day and a short daily devotional
+• A verse of the day and a new devotional for every day of the year (365 in all), each with a reflection, a prayer and a question to sit with
 • "How are you feeling?" Choose anxiety, stress, fear, grief, loneliness, anger, hope, peace or gratitude, or write it in your own words, and find Scripture that speaks to it
 • Gentle journeys: Peace in Chaos, Calm for Anxious Days, Comfort in Grief and Hold On to Hope, with a reading and a journal prompt each day
 
 SLEEP
-• A bedtime wind-down with calming night verses, read aloud
+• A bedtime wind-down with calming night verses, read aloud in a warm, natural voice
+• Soft background music underneath, which fades out with the sleep timer
 • Sleep timer: stop when finished, or after 15, 30 or 45 minutes
 
 PRAY
 • Guided prayers for anxiety, grief, gratitude, strength and peace
-• Read along or listen
+• Read along, or listen in a natural voice
 • Write your own prayer and keep it in your journal
 
 BIBLE
@@ -44,10 +45,14 @@ BIBLE
 • Search, and move chapter by chapter
 • Chapters you open are saved for reading offline
 
+LISTEN YOUR WAY
+• Eight natural reading voices to choose from (or your phone's own voice), each with a preview
+• Four original soundscapes (Twilight, Still Waters, Gentle Rain, Morning Light) with volume control, or turn music off with one tap
+
 MORE
 • Saved verses and a private journal with a daily prompt
 • An optional daily reminder at the time you choose
-• Light, dark or automatic appearance
+• A calm sage design with Light, Dark or System appearance
 • Share a verse with someone who needs it
 
 YOUR WORDS STAY YOURS
@@ -59,7 +64,7 @@ The Bible Companion is a place for encouragement, not a replacement for professi
 Scripture quotations are from the King James Version and the World English Bible, both in the public domain. Devotionals, journeys and prayers © Gwynn LLC.
 ```
 
-(Kept "no ads, no account" but deliberately **not** "always free", because a Premium tier is planned. When Premium ships, add one line such as "Optional Premium adds …" describing exactly what it unlocks.)
+(Kept "no ads, no account" but deliberately **not** "always free", because a Premium tier is planned (still PLANNED: `PREMIUM_ENFORCED = false` in `www/js/premium.js`, everything unlocked, no billing code). When Premium ships, add one line such as "Optional Premium adds …" describing exactly what it unlocks.)
 
 **App category: Books & Reference.**
 Why: the app's core is reading Scripture, and the established Bible apps (for example YouVersion's Bible App) are listed under Books & Reference, so that is where people browse for a Bible app and where this one is compared with its real peers. Lifestyle would fit the devotional and sleep parts but buries the app among horoscope, fashion and home apps and suggests a weaker match to "Bible" searches. Tags to pick in Store settings: Bible, Religion, Devotional/Prayer (whatever the closest available tags are).
@@ -71,7 +76,13 @@ Why: the app's core is reading Scripture, and the established Bible apps (for ex
 **Graphics** (in `store/`):
 - App icon 512×512: `play-icon-512.png` (32-bit PNG, no transparency needed; Play applies the rounded mask)
 - Feature graphic 1024×500: `feature-graphic-1024x500.png`
-- Phone screenshots 1080×1920 (9:16): `screenshots/01-home.png`, `02-sleep.png`, `03-pray.png`, `04-bible.png` (from the current web app; redo after the redesign. Play needs 2 to 8 phone screenshots. Tablets: optional, but 7"/10" screenshots are needed to be featured for tablets.)
+- Phone screenshots 1080×1920 (9:16), from the 1.2.0 sage design: `screenshots/01-home.png`, `02-devotional.png`, `03-sleep.png`, `04-pray.png`, `05-bible.png`, `06-voices.png`, `07-home-dark.png` (Play allows 2 to 8; regenerate with `store/src/store-shots.mjs`). Tablets: optional, but 7"/10" screenshots are needed to be featured for tablets.
+- Icon, adaptive icon and splash were recoloured from indigo to sage in 1.2.0 (`store/src/icon_art.py`, then `store/src/android_res.py`).
+
+**What's new (release notes, 500 max):**
+```
+A fresh, calm sage design with a new floating tab bar. A new devotional for every day of the year. Eight natural reading voices plus your phone's voice, and soft background music with four soundscapes. Light, Dark or System appearance.
+```
 
 ---
 
@@ -108,8 +119,9 @@ Expected result: **Everyone / PEGI 3 / USK 0** or similar.
 ### What the code does today (checked in `www/js/app.js`, `www/sw.js`, `capacitor.config.json`, Android manifest)
 - No analytics, ads, crash reporting or tracking SDK; no account; no Advertising ID.
 - `localStorage` only (`favs`, `notes`, `prog`, `ch:*`, `theme`, `tr`, `remind`, `lastch`, plus `sessionStorage` `yv`): stays on the device.
-- Network calls: Bible chapter text from `bible-api.com` (KJV/WEB) and optionally the app's own `/api/yv` proxy or YouVersion; requests carry only a passage reference such as `JHN.3`. An outbound link to bible.com opens in the browser. Bundled audio files are local; an on-device voice model may be downloaded (a plain file download, no user data).
-- Read-aloud uses bundled audio or the device's own text-to-speech. Reminders are local notifications.
+- Network calls: Bible chapter text from `bible-api.com` (KJV/WEB) and optionally the app's own `/api/yv` proxy or YouVersion; requests carry only a passage reference such as `JHN.3`. An outbound link to bible.com opens in the browser. Bundled audio and music files are local.
+- Read-aloud uses bundled audio (prerecorded natural voices) or the device's own text-to-speech. Background music is bundled. Reminders are local notifications.
+- The web version's optional on-device voice engine (kokoro-js, whose phonemizer is built on eSpeak NG, GPL-3.0) is **not included** in the Android build: `scripts/sync-web.sh` leaves out `www/vendor/` and switches that option off, so nothing is downloaded for it.
 - Android Auto Backup (`allowBackup=true`) may include app data in the user's own Google backup. Data in the user's own Android backup is generally not treated as developer-collected; confirm against Play's Data safety help if unsure.
 
 **So, without the planned features, the honest answer is: "Does your app collect or share any of the required user data types?" → No.**
@@ -138,6 +150,6 @@ Notes for the form:
 ---
 
 ## Release checklist (what still has to be done in Play Console)
-1. Upload `release/the-bible-companion-1.1.0-api36.aab` (see main report on the target-API rule). Enroll in Play App Signing (default).
+1. Upload `release/the-bible-companion-1.2.0-api36.aab` (see main report on the target-API rule). Enroll in Play App Signing (default).
 2. Fill App content items above, the store listing, and countries.
 3. Testing track per account type (see report): a personal account needs a closed test with 12 testers for 14 days first; an organization account (Gwynn LLC with a D-U-N-S number) does not.
